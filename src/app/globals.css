@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-950: #040816;
+  --color-navy-900: #050B1C;
+  --color-navy-850: #08142B;
+  --color-navy-800: #0D1B35;
+  --color-navy-700: #132548;
+  --color-navy-600: #1E345A;
+  --color-electric: #2563EB;
+  --color-cyan: #16D9E8;
+  --color-violet: #8B5CF6;
+  --color-purple: #A855F7;
+  --color-orange: #FF8738;
+  --color-coral: #FF4D6D;
+  --color-teal: #00C9A7;
+  --color-ink: #FFFFFF;
+  --color-ink-soft: #DBE4F8;
+  --color-ink-muted: #93A7C9;
+  --color-ink-dim: #5F749B;
+
+  --font-sans: var(--font-inter), "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-bengali: var(--font-noto-bengali), "Noto Sans Bengali", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #050B1C;
+  --bg-secondary: #08142B;
+  --bg-surface: #0D1B35;
+  --border-subtle: rgba(148, 179, 232, 0.12);
+  --border-hover: rgba(22, 217, 232, 0.32);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: #FFFFFF;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(22, 217, 232, 0.28);
+  color: #FFFFFF;
+}
+
+/* Controlled editorial glass surface */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(13, 27, 53, 0.72) 0%, rgba(8, 20, 43, 0.84) 100%);
+  border: 1px solid rgba(148, 179, 232, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(22, 217, 232, 0.35);
+}
+
+/* Subtle architectural grid texture */
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgba(148, 179, 232, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 179, 232, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Fine film noise overlay */
+.noise-layer {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Controlled gradient text — uniform whole-phrase blend */
+.text-brand-gradient {
+  background: linear-gradient(96deg, #3BE4F2 0%, #4F92FF 52%, #A855F7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-accent-gradient {
+  background: linear-gradient(90deg, #16D9E8 0%, #3B82F6 48%, #A855F7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #16D9E8;
+  outline-offset: 3px;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050B1C;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B2E52;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2C487A;
+}
+
+/* Seamless infinite logo marquee keyframes */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-track-ltr {
+  animation: marquee-ltr var(--marquee-duration, 36s) linear infinite;
+}
+
+.marquee-track-rtl {
+  animation: marquee-rtl var(--marquee-duration, 36s) linear infinite;
+}
+
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track-ltr,
+  .marquee-track-rtl {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

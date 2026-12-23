@@ -1,0 +1,140 @@
+import type { Metadata } from "next";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { Reveal } from "@/components/motion/Reveal";
+import { siteConfig } from "@/data/site";
+import { buildWhatsAppUrl } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Start a project with Picova Tech. Send a validated project inquiry or reach us directly on WhatsApp (01575847515) or email (info@picovatech.com).",
+  alternates: { canonical: "/contact" },
+};
+
+const nextSteps = [
+  "You send us a message via the form, WhatsApp, or email.",
+  "We ask about your goals, users, timeline, and budget.",
+  "You get a clear plan and quote before any work starts.",
+];
+
+export default function ContactPage() {
+  return (
+    <section className="relative overflow-hidden bg-[#050B1C] pb-24 pt-36 lg:pb-32 lg:pt-44">
+      <div className="grid-backdrop pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_20%,#000_25%,transparent_100%)]" />
+      <div className="pointer-events-none absolute right-[-8%] top-32 h-[400px] w-[400px] rounded-full bg-cyan/10 blur-[130px]" />
+
+      <div className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10">
+        <Reveal>
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan">
+            Contact Us
+          </p>
+          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,5vw,4.3rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white">
+            Have an Idea?{" "}
+            <span className="text-brand-gradient">Let&apos;s Turn It Into Reality.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            Tell us what you want to build. We&apos;ll help you choose the right
+            digital solution for your business.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+          <Reveal delay={0.08} className="lg:col-span-7">
+            <ContactForm />
+          </Reveal>
+
+          <Reveal delay={0.14} className="space-y-6 lg:col-span-5">
+            <div className="rounded-[2rem] border border-white/[0.09] bg-[#08142B]/80 p-7 sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
+                Direct Channels
+              </p>
+
+              <div className="mt-6 space-y-5">
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="group flex items-start gap-4 rounded-2xl border border-white/[0.07] bg-[#050B1C]/70 p-4 transition-colors hover:border-cyan/40"
+                >
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan/10 text-cyan">
+                    <Mail className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs text-ink-dim">Email</p>
+                    <p className="mt-0.5 font-medium text-white group-hover:text-cyan">
+                      {siteConfig.email}
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href={siteConfig.phoneHref}
+                  className="group flex items-start gap-4 rounded-2xl border border-white/[0.07] bg-[#050B1C]/70 p-4 transition-colors hover:border-cyan/40"
+                >
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/12 text-[#7FB2FF]">
+                    <Phone className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs text-ink-dim">Phone</p>
+                    <p className="mt-0.5 font-medium text-white group-hover:text-cyan">
+                      {siteConfig.phoneDisplay}
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href={buildWhatsAppUrl(
+                    "Hello Picova Tech! I have a project idea and would like to chat."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 rounded-2xl border border-teal/25 bg-teal/[0.08] p-4 transition-colors hover:border-teal/60"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal/15 text-teal">
+                      <MessageCircle className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-xs text-teal/80">Fastest Reply</p>
+                      <p className="mt-0.5 font-medium text-white">
+                        Chat on WhatsApp
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-teal" />
+                </a>
+
+                <div className="flex items-start gap-4 rounded-2xl border border-white/[0.07] bg-[#050B1C]/70 p-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet/12 text-[#C4B5FD]">
+                    <MapPin className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs text-ink-dim">Home Base</p>
+                    <p className="mt-0.5 font-medium text-white">
+                      {siteConfig.location} (UTC+6)
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-[2rem] border border-white/[0.09] bg-[#08142B]/80 p-7 sm:p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">
+                What Happens Next
+              </p>
+              <ol className="mt-5 space-y-4">
+                {nextSteps.map((step, i) => (
+                  <li key={step} className="flex gap-4 text-sm text-ink-muted">
+                    <span className="font-mono text-xs text-cyan pt-0.5">
+                      0{i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
