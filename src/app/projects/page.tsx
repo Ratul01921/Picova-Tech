@@ -8,6 +8,18 @@ export const metadata: Metadata = {
   description:
     "Explore genuine client and in-house projects built by Picova Tech: Picobazar, Jamdani Artistry, and Natural Cure BD.",
   alternates: { canonical: "/projects" },
+  openGraph: {
+    title: "Projects | Picova Tech",
+    description:
+      "Explore genuine client and in-house projects built by Picova Tech: Picobazar, Jamdani Artistry, and Natural Cure BD.",
+    url: "/projects",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | Picova Tech",
+    description:
+      "Explore genuine client and in-house projects built by Picova Tech: Picobazar, Jamdani Artistry, and Natural Cure BD.",
+  },
 };
 
 export default function ProjectsPage() {

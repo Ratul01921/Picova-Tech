@@ -30,7 +30,6 @@ function ProjectShowcaseVisual({ project }: { project: ProjectItem }) {
               src={project.desktopPreview}
               alt={`${project.title} multi-category online marketplace`}
               fill
-              priority
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover object-top"
             />
@@ -113,13 +112,13 @@ function ProjectShowcaseVisual({ project }: { project: ProjectItem }) {
             sizes="(max-width: 1024px) 100vw, 58vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050B1C]/88 via-[#050B1C]/15 to-transparent" />
-          <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-6">
-            <div>
-              <p className="whitespace-nowrap font-mono text-[0.62rem] uppercase tracking-[0.18em] text-orange sm:text-[0.65rem]">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050B1C] via-[#050B1C]/52 to-transparent" />
+          <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-6 sm:bottom-6 sm:gap-4">
+            <div className="min-w-0">
+              <span className="inline-block whitespace-nowrap rounded-full border border-orange/35 bg-[#050B1C]/85 px-2.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#FFB076] backdrop-blur-md sm:text-[0.64rem]">
                 Heritage E-Commerce
-              </p>
-              <p className="mt-1 font-display text-lg font-bold text-white sm:text-2xl">
+              </span>
+              <p className="mt-2 font-display text-lg font-bold leading-tight text-white [text-shadow:0_2px_12px_rgba(5,11,28,0.85)] sm:text-2xl">
                 Authentic Handwoven Jamdani
               </p>
             </div>

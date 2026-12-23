@@ -11,6 +11,18 @@ export const metadata: Metadata = {
   description:
     "Explore career tracks and internships at Picova Tech. We don't have active openings right now, but we welcome talented developers, designers, and marketers to send their CV.",
   alternates: { canonical: "/careers" },
+  openGraph: {
+    title: "Careers | Picova Tech",
+    description:
+      "Explore career tracks and internships at Picova Tech. Send your CV to be considered for future openings.",
+    url: "/careers",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Careers | Picova Tech",
+    description:
+      "Explore career tracks and internships at Picova Tech. Send your CV to be considered for future openings.",
+  },
 };
 
 const steps = [

@@ -30,6 +30,17 @@ export async function generateMetadata({
     title: service.title,
     description: service.tagline,
     alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${service.title} | Picova Tech`,
+      description: service.tagline,
+      url: `/services/${service.slug}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${service.title} | Picova Tech`,
+      description: service.tagline,
+    },
   };
 }
 
@@ -45,8 +56,41 @@ export default async function ServiceDetailPage({
   const currentIdx = services.findIndex((s) => s.slug === service.slug);
   const nextService = services[(currentIdx + 1) % services.length];
 
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: service.title,
+      description: service.longDescription,
+      provider: {
+        "@type": "Organization",
+        name: "Picova Tech",
+        url: "https://www.picovatech.com",
+      },
+      url: `https://www.picovatech.com/services/${service.slug}`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.picovatech.com" },
+        { "@type": "ListItem", position: 2, name: "Services", item: "https://www.picovatech.com/services" },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: service.title,
+          item: `https://www.picovatech.com/services/${service.slug}`,
+        },
+      ],
+    },
+  ];
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="relative overflow-hidden bg-[#050B1C] pb-20 pt-36 lg:pb-28 lg:pt-44">
         <div
           className="pointer-events-none absolute -right-24 top-20 h-[420px] w-[420px] rounded-full opacity-15 blur-[130px]"

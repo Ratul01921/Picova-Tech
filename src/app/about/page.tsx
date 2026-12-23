@@ -13,6 +13,18 @@ export const metadata: Metadata = {
   description:
     "Learn about Picova Tech — established in 2026 in Bangladesh. Our story, mission, vision, values, process, and leadership guiding Picova Tech and Picobazar.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Us | Picova Tech",
+    description:
+      "Our story, mission, vision, values, process, and leadership guiding Picova Tech and Picobazar.",
+    url: "/about",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | Picova Tech",
+    description:
+      "Our story, mission, vision, values, process, and leadership guiding Picova Tech and Picobazar.",
+  },
 };
 
 const coreValues = [

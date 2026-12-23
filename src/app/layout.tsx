@@ -80,11 +80,24 @@ export default function RootLayout({
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: `${siteConfig.url}/brand/picova-tech-logo.png`,
     email: siteConfig.email,
     telephone: siteConfig.phoneDisplay,
     foundingDate: String(siteConfig.established),
     sameAs: siteConfig.socials.map((s) => s.href),
     description: siteConfig.description,
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+    },
   };
 
   return (
@@ -101,7 +114,9 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([organizationJsonLd, websiteJsonLd]),
+          }}
         />
         <Navbar />
         <main id="main-content" className="relative min-h-screen">

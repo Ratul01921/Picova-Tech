@@ -10,6 +10,18 @@ export const metadata: Metadata = {
   description:
     "Start a project with Picova Tech. Send a validated project inquiry or reach us directly on WhatsApp (01575847515) or email (info@picovatech.com).",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact | Picova Tech",
+    description:
+      "Start a project with Picova Tech via our validated inquiry form, email, or WhatsApp.",
+    url: "/contact",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact | Picova Tech",
+    description:
+      "Start a project with Picova Tech via our validated inquiry form, email, or WhatsApp.",
+  },
 };
 
 const nextSteps = [

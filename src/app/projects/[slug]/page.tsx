@@ -29,6 +29,17 @@ export async function generateMetadata({
     title: `${project.name} — Case Study`,
     description: project.shortDescription,
     alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      title: `${project.name} — Case Study | Picova Tech`,
+      description: project.shortDescription,
+      url: `/projects/${project.slug}`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} — Case Study | Picova Tech`,
+      description: project.shortDescription,
+    },
   };
 }
 
@@ -44,8 +55,27 @@ export default async function ProjectDetailPage({
   const currentIdx = projects.findIndex((p) => p.slug === project.slug);
   const nextProject = projects[(currentIdx + 1) % projects.length];
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.picovatech.com" },
+      { "@type": "ListItem", position: 2, name: "Projects", item: "https://www.picovatech.com/projects" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.name,
+        item: `https://www.picovatech.com/projects/${project.slug}`,
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="relative overflow-hidden bg-[#050B1C] pb-16 pt-28 lg:pb-24 lg:pt-36">
         <div
           className="pointer-events-none absolute -right-28 top-24 h-[420px] w-[420px] rounded-full opacity-14 blur-[130px]"

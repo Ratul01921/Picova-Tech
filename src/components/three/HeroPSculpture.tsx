@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
@@ -247,6 +247,15 @@ export function HeroPSculpture({
 
     return { topLeft, topRight, bottomLeft, bottomRight };
   }, [extrudeSettings]);
+
+  useEffect(() => {
+    return () => {
+      geometries.topLeft.dispose();
+      geometries.topRight.dispose();
+      geometries.bottomLeft.dispose();
+      geometries.bottomRight.dispose();
+    };
+  }, [geometries]);
 
   useFrame((state, delta) => {
     if (!rootRef.current) return;

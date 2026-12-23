@@ -177,6 +177,12 @@ function AtmosphereGlow() {
     []
   );
 
+  useEffect(() => {
+    return () => {
+      material.dispose();
+    };
+  }, [material]);
+
   return (
     <mesh scale={1.16}>
       <sphereGeometry args={[GLOBE_RADIUS, 48, 48]} />

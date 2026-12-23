@@ -19,6 +19,18 @@ export const metadata: Metadata = {
   description:
     "Explore Picova Tech services: Web Development, Mobile App Development, Custom Software Development, UI/UX Design, AI & Automation, and Digital Marketing.",
   alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Services | Picova Tech",
+    description:
+      "Web Development, Mobile Apps, Custom Software, UI/UX Design, AI & Automation, and Digital Marketing.",
+    url: "/services",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services | Picova Tech",
+    description:
+      "Web Development, Mobile Apps, Custom Software, UI/UX Design, AI & Automation, and Digital Marketing.",
+  },
 };
 
 function ServiceIcon({ name }: { name: ServiceItem["iconName"] }) {
