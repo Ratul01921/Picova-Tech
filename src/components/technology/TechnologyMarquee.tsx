@@ -54,7 +54,11 @@ export function TechnologyMarquee() {
                     className="flex shrink-0 items-center"
                   >
                     {loopItems.map((item, idx) => (
-                      <TechnologyLogo key={`${row.id}-${dup}-${idx}`} item={item} />
+                      <TechnologyLogo
+                        key={`${row.id}-${dup}-${idx}`}
+                        item={item}
+                        decorative={dup === 1}
+                      />
                     ))}
                   </div>
                 ))}

@@ -8,17 +8,20 @@ import { ArrowRight, ArrowUpRight, ExternalLink, Layers } from "lucide-react";
 import { featuredProjects, type ProjectItem } from "@/data/projects";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { optimizeImageUrl } from "@/lib/utils";
 
 function StackedProjectVisual({ project }: { project: ProjectItem }) {
   const [imgError, setImgError] = useState(false);
+  const src = optimizeImageUrl(project.desktopPreview, 1100);
 
-  if (project.desktopPreview && !imgError) {
+  if (src && !imgError) {
     return (
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/12 bg-[#060E21]">
         <Image
-          src={project.desktopPreview}
+          src={src}
           alt={`${project.title} — ${project.category}`}
           fill
+          loading="lazy"
           sizes="(max-width: 1024px) 100vw, 56vw"
           className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
           onError={() => setImgError(true)}

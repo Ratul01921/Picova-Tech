@@ -41,27 +41,27 @@ function ServiceIcon({
 
 const serviceArtworkMap: Record<string, { src: string; alt: string }> = {
   "web-development": {
-    src: "/services/web-development.jpg",
+    src: "/services/web-development.webp",
     alt: "3D studio illustration of translucent desktop browser storefront and synchronized mobile preview",
   },
   "mobile-app-development": {
-    src: "/services/mobile-app-development.jpg",
+    src: "/services/mobile-app-development.webp",
     alt: "3D studio illustration of dual titanium smartphones with floating layered mobile app UI panels",
   },
   "custom-software-development": {
-    src: "/services/custom-software-development.jpg",
+    src: "/services/custom-software-development.webp",
     alt: "3D studio illustration of interlocking software architecture modules and glowing database tiers",
   },
   "ui-ux-design": {
-    src: "/services/ui-ux-design.jpg",
+    src: "/services/ui-ux-design.webp",
     alt: "3D studio illustration of exploded-view frosted glass interface layers and design system spheres",
   },
   "ai-automation": {
-    src: "/services/ai-automation.jpg",
+    src: "/services/ai-automation.webp",
     alt: "3D studio illustration of luminous central neural core surrounded by connected automation nodes",
   },
   "digital-marketing": {
-    src: "/services/digital-marketing.jpg",
+    src: "/services/digital-marketing.webp",
     alt: "3D studio illustration of glass analytics panel with rising growth bars and campaign beacon",
   },
 };

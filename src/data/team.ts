@@ -69,7 +69,7 @@ export const teamMembers: TeamMember[] = [
     role: "CTO & Full-Stack Developer",
     designation: "CTO & Full-Stack Developer",
     affiliations: "Picova Tech",
-    image: "/team/rakib-hosain.jpg",
+    image: "/team/rakib-hosain.webp",
     imageAlt: "Portrait of Rakib Hosain, CTO and Full-Stack Developer at Picova Tech",
     bio: "Oversees technology strategy, software architecture, and full-stack development at Picova Tech. Guides engineering decisions, system design, and technical implementation to deliver scalable, secure, and maintainable digital products aligned directly with client business objectives.",
     biography:
@@ -85,7 +85,7 @@ export const teamMembers: TeamMember[] = [
     role: "FDE | Full-Stack Engineer",
     designation: "FDE | Full-Stack Engineer",
     affiliations: "Picova Tech",
-    image: "/team/shahriar-ratul.jpg",
+    image: "/team/shahriar-ratul.webp",
     imageAlt: "Portrait of Shahriar Ratul, FDE and Full-Stack Engineer at Picova Tech",
     bio: "Transforms business requirements into scalable, production-ready digital solutions. Specializes in full-stack engineering, eCommerce, AI integration, and automation while leading solution architecture, end-to-end project execution, and client-focused engineering across modern digital platforms.",
     biography:
@@ -103,7 +103,7 @@ export const teamMembers: TeamMember[] = [
     role: "Backend Developer",
     designation: "Backend Developer",
     affiliations: "Picova Tech",
-    image: "/team/towfik-islam.jpg",
+    image: "/team/towfik-islam.webp",
     imageAlt: "Portrait of Towfik Islam, Backend Developer at Picova Tech",
     bio: "Focuses on server-side development, API architecture, database integration, and application reliability. Contributes to secure, maintainable backend systems that support complex business requirements, efficient data processing, and seamless integration across modern digital applications.",
     biography:

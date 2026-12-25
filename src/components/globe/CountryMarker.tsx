@@ -13,18 +13,20 @@ interface CountryMarkerProps {
   market: MarketLocation;
   radius: number;
   isSelected: boolean;
+  labelAllowed: boolean;
   onSelect: (id: string) => void;
+  onHoverChange?: (hovered: boolean) => void;
   reducedMotion: boolean;
-  isMobile: boolean;
 }
 
 export function CountryMarker({
   market,
   radius,
   isSelected,
+  labelAllowed,
   onSelect,
+  onHoverChange,
   reducedMotion,
-  isMobile,
 }: CountryMarkerProps) {
   const groupRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
@@ -71,7 +73,7 @@ export function CountryMarker({
   });
 
   const coreRadius = market.isHomeBase ? 0.072 : isSelected || hovered ? 0.062 : 0.046;
-  const labelVisible = frontFacing && (!isMobile || isSelected || market.isHomeBase);
+  const labelVisible = frontFacing && (labelAllowed || isSelected || hovered);
 
   return (
     <group
@@ -85,10 +87,12 @@ export function CountryMarker({
       onPointerOver={(e) => {
         e.stopPropagation();
         setHovered(true);
+        onHoverChange?.(true);
         document.body.style.cursor = "pointer";
       }}
       onPointerOut={() => {
         setHovered(false);
+        onHoverChange?.(false);
         document.body.style.cursor = "auto";
       }}
     >
@@ -135,8 +139,14 @@ export function CountryMarker({
             e.stopPropagation();
             onSelect(market.id);
           }}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
+          onMouseEnter={() => {
+            setHovered(true);
+            onHoverChange?.(true);
+          }}
+          onMouseLeave={() => {
+            setHovered(false);
+            onHoverChange?.(false);
+          }}
           aria-label={`Inspect ${market.country}`}
           className={cn(
             "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-medium shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md transition-transform duration-200",

@@ -28,7 +28,7 @@ export function PicobazarMockup() {
         {/* Storefront interior using real Picobazar banner & logo */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A152B]">
           <Image
-            src="/projects/picobazar-banner.webp"
+            src="/projects/picobazar-banner-sm.webp"
             alt="Picobazar multi-category online marketplace showcase"
             fill
             sizes="(max-width: 1024px) 100vw, 55vw"
@@ -83,7 +83,7 @@ export function PicobazarMockup() {
         <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-white/20" />
         <div className="relative mt-2 aspect-[9/14] w-full overflow-hidden">
           <Image
-            src="/projects/picobazar-banner.webp"
+            src="/projects/picobazar-banner-sm.webp"
             alt="Picobazar mobile shopping view"
             fill
             sizes="160px"

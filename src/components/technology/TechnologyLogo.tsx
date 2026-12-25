@@ -251,13 +251,19 @@ function TechSvg({ id }: { id: string }) {
   }
 }
 
-export function TechnologyLogo({ item }: { item: TechLogoItem }) {
+export function TechnologyLogo({
+  item,
+  decorative = false,
+}: {
+  item: TechLogoItem;
+  decorative?: boolean;
+}) {
   return (
     <div
-      tabIndex={0}
+      tabIndex={decorative ? -1 : 0}
       className="group relative mx-9 flex shrink-0 items-center justify-center py-5 outline-none sm:mx-13 lg:mx-16"
       title={item.name}
-      aria-label={item.name}
+      aria-label={decorative ? undefined : item.name}
     >
       <div
         className="text-ink-muted/80 transition-all duration-300 group-hover:scale-115 group-hover:text-[var(--tech-color)] group-focus-visible:scale-115 group-focus-visible:text-[var(--tech-color)]"

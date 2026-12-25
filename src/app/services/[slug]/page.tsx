@@ -147,7 +147,7 @@ export default async function ServiceDetailPage({
           <Reveal delay={0.14} className="mt-12">
             <div className="relative mb-8 aspect-[16/7.5] w-full overflow-hidden rounded-[2rem] border border-white/[0.1] bg-[#050B1C]">
               <Image
-                src={`/services/${service.slug}.jpg`}
+                src={`/services/${service.slug}.webp`}
                 alt={`${service.title} 3D illustration`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 90vw"

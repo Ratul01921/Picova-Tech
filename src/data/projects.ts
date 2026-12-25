@@ -71,9 +71,9 @@ const corePicovaProjects: ProjectItem[] = [
       "Category mega-menu navigation",
       "Email newsletter sign-up",
     ],
-    thumbnail: "/projects/picobazar-banner.webp",
-    desktopPreview: "/projects/picobazar-banner.webp",
-    mobilePreview: "/projects/picobazar-banner.webp",
+    thumbnail: "/projects/picobazar-banner-sm.webp",
+    desktopPreview: "/projects/picobazar-banner-sm.webp",
+    mobilePreview: "/projects/picobazar-banner-sm.webp",
     gallery: [
       "/projects/picobazar-banner-1.webp",
       "/projects/picobazar-banner-2.webp",

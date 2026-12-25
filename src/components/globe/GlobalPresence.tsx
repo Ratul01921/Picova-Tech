@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { ChevronLeft, ChevronRight, Globe2 } from "lucide-react";
 import { marketLocations } from "@/data/markets";
@@ -25,10 +25,28 @@ const GlobeCanvas = dynamic(
 );
 
 export function GlobalPresence() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [selectedId, setSelectedId] = useState<string>("bangladesh");
+  const [shouldLoadGlobe, setShouldLoadGlobe] = useState(false);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const selectedMarket =
     marketLocations.find((m) => m.id === selectedId) ?? marketLocations[0];
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadGlobe(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.01, rootMargin: "0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const handleSelect = (id: string) => {
     setSelectedId(id);
@@ -44,6 +62,7 @@ export function GlobalPresence() {
 
   return (
     <section
+      ref={sectionRef}
       id="global-presence"
       className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-24 lg:py-32"
     >
@@ -77,7 +96,15 @@ export function GlobalPresence() {
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Interactive 3D Globe + Scrollable 12-Country Selector */}
           <div className="min-w-0 lg:col-span-7">
-            <GlobeCanvas selectedId={selectedId} onSelect={handleSelect} />
+            {shouldLoadGlobe ? (
+              <GlobeCanvas selectedId={selectedId} onSelect={handleSelect} />
+            ) : (
+              <div className="flex h-[400px] w-full items-center justify-center sm:h-[520px] lg:h-[600px]">
+                <div className="flex h-64 w-64 items-center justify-center rounded-full border border-cyan/20 bg-[#08142B]/80">
+                  <Globe2 className="h-16 w-16 text-cyan/50" />
+                </div>
+              </div>
+            )}
 
             {/* Horizontally scrollable 12-country selector with subtle edge fades */}
             <div className="mt-3 flex items-center gap-2 border-t border-white/[0.07] pt-5">
@@ -106,7 +133,7 @@ export function GlobalPresence() {
                         role="tab"
                         data-market-id={market.id}
                         aria-selected={active}
-                        aria-label={market.country}
+                        title={market.country}
                         onClick={() => handleSelect(market.id)}
                         className={cn(
                           "inline-flex shrink-0 snap-center items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium transition-all duration-200",

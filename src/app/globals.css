@@ -16,8 +16,8 @@
   --color-teal: #00C9A7;
   --color-ink: #FFFFFF;
   --color-ink-soft: #DBE4F8;
-  --color-ink-muted: #93A7C9;
-  --color-ink-dim: #5F749B;
+  --color-ink-muted: #A8B9D6;
+  --color-ink-dim: #8EA4C8;
 
   --font-sans: var(--font-inter), "Inter", "Noto Sans Bengali", system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), "Space Grotesk", "Noto Sans Bengali", system-ui, sans-serif;

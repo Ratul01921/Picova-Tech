@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -17,12 +18,34 @@ const CtaAuroraCanvas = dynamic(
 );
 
 export function FinalCtaSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [loadCanvas, setLoadCanvas] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoadCanvas(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "260px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.06] bg-[#050B1C] py-24 lg:py-36">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#050B1C] py-24 lg:py-36"
+    >
       <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <Reveal>
           <div className="glass-panel relative overflow-hidden rounded-[2.5rem] px-7 py-16 text-center sm:px-14 sm:py-24">
-            <CtaAuroraCanvas />
+            {loadCanvas ? <CtaAuroraCanvas /> : null}
             <div className="pointer-events-none absolute -left-20 top-0 h-56 w-56 rounded-full bg-cyan/15 blur-[85px]" />
             <div className="pointer-events-none absolute -right-20 bottom-0 h-56 w-56 rounded-full bg-violet/18 blur-[85px]" />
 

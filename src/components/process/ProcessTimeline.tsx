@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
@@ -23,7 +21,7 @@ const stages = [
     short: "Flows & Interface",
     detail:
       "We map out clear information architecture, scope, milestones, and refined visual direction so you can inspect the experience before engineering starts.",
-    accent: "#2563EB",
+    accent: "#60A5FA",
   },
   {
     number: "03",
@@ -52,34 +50,15 @@ const stages = [
 ];
 
 export function ProcessTimeline() {
-  const desktopRailRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReduced = useReducedMotion();
 
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !sectionRef.current || !desktopRailRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        desktopRailRef.current,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 72%",
-            end: "center 55%",
-            scrub: 0.45,
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.78", "center 0.52"],
+  });
+  const railScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   const current = stages[activeIndex];
 
@@ -117,9 +96,11 @@ export function ProcessTimeline() {
             {/* Base track */}
             <div className="absolute left-[10%] right-[10%] top-[22px] h-px bg-white/12" />
             {/* Scroll-driven glowing track */}
-            <div
-              ref={desktopRailRef}
-              style={{ transformOrigin: "left center" }}
+            <motion.div
+              style={{
+                scaleX: prefersReduced ? 1 : railScaleX,
+                transformOrigin: "left center",
+              }}
               className="absolute left-[10%] right-[10%] top-[22px] h-[2px] bg-gradient-to-r from-cyan via-violet to-orange"
             />
 

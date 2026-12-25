@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Line, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
@@ -11,7 +11,7 @@ import type { FeatureCollection } from "geojson";
 import worldAtlas from "world-atlas/countries-110m.json";
 import { marketLocations, type MarketLocation } from "@/data/markets";
 import { CountryMarker } from "@/components/globe/CountryMarker";
-import { createArcPoints } from "@/lib/geo";
+import { createArcPoints, latLngToVector3 } from "@/lib/geo";
 
 const GLOBE_RADIUS = 2.08;
 
@@ -253,6 +253,26 @@ export function InteractiveGlobe({
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const targetRotRef = useRef<{ y: number; x: number } | null>(null);
   const userInteractingRef = useRef(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [visibleLabelIds, setVisibleLabelIds] = useState<string[]>(["bangladesh"]);
+  const lastCollisionCheckRef = useRef(0);
+  const { camera } = useThree();
+
+  // Precomputed unit vectors and scratch objects for zero-GC collision avoidance
+  const markerLocalDirs = useMemo(
+    () =>
+      marketLocations.map((m) => ({
+        id: m.id,
+        isHomeBase: m.isHomeBase,
+        vec: latLngToVector3(m.lat, m.lng, 1),
+      })),
+    []
+  );
+  const scratchWorld = useMemo(() => new THREE.Vector3(), []);
+  const scratchNormal = useMemo(() => new THREE.Vector3(), []);
+  const scratchCamDir = useMemo(() => new THREE.Vector3(), []);
+  const scratchNdc = useMemo(() => new THREE.Vector3(), []);
+  const prevVisibleKeyRef = useRef("bangladesh");
 
   const textures = useMemo(
     () => buildEarthTextures(isMobile ? 1024 : 2048),
@@ -276,7 +296,7 @@ export function InteractiveGlobe({
     targetRotRef.current = { y: desiredY, x: desiredX };
   }, [selectedId]);
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (!globeGroupRef.current) return;
     if (targetRotRef.current && !userInteractingRef.current) {
       const damp = Math.min(1, delta * 3.2);
@@ -298,6 +318,58 @@ export function InteractiveGlobe({
       }
     } else if (!reducedMotion && !userInteractingRef.current) {
       globeGroupRef.current.rotation.y += delta * 0.055;
+    }
+
+    // Throttled screen-space collision avoidance for floating flag badges
+    // Prevents clustered pills (e.g., NL/SE/FR and SA/AE) from overlapping.
+    const now = state.clock.elapsedTime;
+    if (now - lastCollisionCheckRef.current > 0.14) {
+      lastCollisionCheckRef.current = now;
+      globeGroupRef.current.updateMatrixWorld();
+      scratchCamDir.copy(camera.position).normalize();
+
+      const candidates: Array<{ id: string; priority: number; x: number; y: number }> = [];
+      for (const m of markerLocalDirs) {
+        scratchWorld.copy(m.vec).multiplyScalar(GLOBE_RADIUS + 0.03);
+        scratchWorld.applyMatrix4(globeGroupRef.current.matrixWorld);
+        scratchNormal.copy(scratchWorld).normalize();
+        const dot = scratchNormal.dot(scratchCamDir);
+        if (dot <= 0.18) continue;
+
+        scratchNdc.copy(scratchWorld).project(camera);
+        let priority = dot;
+        if (m.id === selectedId) priority = 100;
+        else if (m.id === hoveredId) priority = 80;
+        else if (m.isHomeBase) priority = 60;
+
+        candidates.push({ id: m.id, priority, x: scratchNdc.x, y: scratchNdc.y });
+      }
+
+      candidates.sort((a, b) => b.priority - a.priority);
+
+      const minDx = isMobile ? 0.42 : 0.21;
+      const minDy = isMobile ? 0.24 : 0.13;
+      const accepted: Array<{ x: number; y: number }> = [];
+      const nextIds: string[] = [];
+
+      for (const c of candidates) {
+        if (isMobile && c.id !== selectedId && c.id !== hoveredId && c.id !== "bangladesh") {
+          continue;
+        }
+        const overlaps = accepted.some(
+          (a) => Math.abs(c.x - a.x) < minDx && Math.abs(c.y - a.y) < minDy
+        );
+        if (!overlaps) {
+          accepted.push({ x: c.x, y: c.y });
+          nextIds.push(c.id);
+        }
+      }
+
+      const key = nextIds.slice().sort().join(",");
+      if (key !== prevVisibleKeyRef.current) {
+        prevVisibleKeyRef.current = key;
+        setVisibleLabelIds(nextIds);
+      }
     }
   });
 
@@ -353,9 +425,10 @@ export function InteractiveGlobe({
             market={market}
             radius={GLOBE_RADIUS}
             isSelected={selectedId === market.id}
+            labelAllowed={visibleLabelIds.includes(market.id)}
             onSelect={onSelect}
+            onHoverChange={(isHov) => setHoveredId(isHov ? market.id : null)}
             reducedMotion={reducedMotion}
-            isMobile={isMobile}
           />
         ))}
       </group>

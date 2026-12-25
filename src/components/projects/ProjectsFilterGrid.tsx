@@ -5,18 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Layers, Search } from "lucide-react";
 import { projects, type ProjectItem } from "@/data/projects";
-import { cn } from "@/lib/utils";
+import { cn, optimizeImageUrl } from "@/lib/utils";
 
 function ArchiveCardVisual({ project }: { project: ProjectItem }) {
   const [imgError, setImgError] = useState(false);
+  const src = optimizeImageUrl(project.desktopPreview, 720);
 
-  if (project.desktopPreview && !imgError) {
+  if (src && !imgError) {
     return (
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#050B1C]">
         <Image
-          src={project.desktopPreview}
+          src={src}
           alt={`${project.title} — ${project.category}`}
           fill
+          loading="lazy"
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
           onError={() => setImgError(true)}
