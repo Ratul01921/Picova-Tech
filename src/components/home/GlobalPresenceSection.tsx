@@ -5,7 +5,8 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Clock, Compass, Globe2, MapPin } from "lucide-react";
-import { marketLocations } from "@/data/markets";
+import { CountryFlag } from "@/components/common/CountryFlag";
+import { marketLocations, universalServiceCategories } from "@/data/markets";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +90,7 @@ export function GlobalPresenceSection() {
                         : "border-white/10 bg-white/[0.03] text-ink-muted hover:border-white/25 hover:text-white"
                     )}
                   >
-                    <span aria-hidden="true">{market.flag}</span>
+                    <CountryFlag code={market.code} size={15} />
                     <span>{market.country}</span>
                     {market.isHomeBase ? (
                       <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
@@ -159,7 +160,7 @@ export function GlobalPresenceSection() {
                         : "Proposed Focus Areas"}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {selectedMarket.focusServices.map((srv) => (
+                      {universalServiceCategories.map((srv) => (
                         <span
                           key={srv}
                           className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-ink-soft"

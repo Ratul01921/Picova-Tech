@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { siteConfig } from "@/data/site";
@@ -93,27 +94,26 @@ export default function ContactPage() {
                   </div>
                 </a>
 
-                <a
-                  href={buildWhatsAppUrl(
-                    "Hello Picova Tech! I have a project idea and would like to chat."
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-teal/25 bg-teal/[0.08] p-4 transition-colors hover:border-teal/60"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal/15 text-teal">
-                      <MessageCircle className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs text-teal/80">Fastest Reply</p>
-                      <p className="mt-0.5 font-medium text-white">
-                        Chat on WhatsApp
-                      </p>
-                    </div>
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.07] bg-[#050B1C]/70 p-4">
+                  <div>
+                    <p className="text-xs text-[#25D366]/90">Instant Messaging</p>
+                    <p className="mt-0.5 font-medium text-white">
+                      {siteConfig.phoneDisplay}
+                    </p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-teal" />
-                </a>
+                  <a
+                    href={buildWhatsAppUrl(
+                      "Hello Picova Tech! I have a project idea and would like to chat."
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Chat on WhatsApp"
+                    aria-label="Chat with Picova Tech on WhatsApp"
+                    className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#25D366]/45 bg-[#25D366]/14 text-[#25D366] transition-all hover:scale-105 hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#050B1C]"
+                  >
+                    <WhatsAppIcon className="h-5 w-5" />
+                  </a>
+                </div>
 
                 <div className="flex items-start gap-4 rounded-2xl border border-white/[0.07] bg-[#050B1C]/70 p-4">
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet/12 text-[#C4B5FD]">

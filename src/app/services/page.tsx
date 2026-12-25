@@ -69,26 +69,73 @@ const collaborationModes = [
   },
 ];
 
+const webSubServices = [
+  {
+    title: "Shopify Development",
+    detail:
+      "Complete store setup, Online Store 2.0 themes, custom Liquid sections, metafields, AJAX carts, app integrations, and large-scale CSV product migration.",
+    accent: "#95BF47",
+  },
+  {
+    title: "WordPress & WooCommerce",
+    detail:
+      "Business websites, WooCommerce online stores, Elementor & Gutenberg builds, custom themes and plugins, and smooth day-to-day content editing.",
+    accent: "#38BDF8",
+  },
+  {
+    title: "Custom Web Development",
+    detail:
+      "Tailored web applications built with React, Next.js, TypeScript, MERN stack, PHP/Laravel, Python/Django, REST APIs, and custom databases.",
+    accent: "#16D9E8",
+  },
+  {
+    title: "Redesign, Migration & Care",
+    detail:
+      "Platform migrations, UX refreshes, Core Web Vitals optimization, mobile responsiveness fixes, and reliable ongoing maintenance.",
+    accent: "#8B5CF6",
+  },
+];
+
 export default function ServicesPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-[#050B1C] pb-16 pt-36 lg:pb-24 lg:pt-44">
         <div className="grid-backdrop pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_25%,#000_25%,transparent_100%)]" />
-        <div className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10">
+        <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan">
               Services &amp; Capabilities
             </p>
             <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,5vw,4.3rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white">
-              Engineering Digital Systems{" "}
-              <span className="text-brand-gradient">Built to Move You Forward.</span>
+              Shopify, WordPress, Custom Web &amp;{" "}
+              <span className="text-brand-gradient">Digital Systems Built to Scale.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-              Six focused disciplines working together — from first concept and
-              interface craft through responsive engineering, automation, and
-              brand growth.
+              Six connected disciplines designed around practical business
+              outcomes — from high-performing eCommerce storefronts to custom
+              full-stack software and performance marketing.
             </p>
           </Reveal>
+
+          {/* Flagship Web & eCommerce Breakdown */}
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {webSubServices.map((sub, i) => (
+              <Reveal key={sub.title} delay={i * 0.05}>
+                <div className="h-full rounded-2xl border border-white/[0.09] bg-[#08142B]/80 p-6">
+                  <span
+                    className="inline-block h-1 w-9 rounded-full"
+                    style={{ backgroundColor: sub.accent }}
+                  />
+                  <h2 className="mt-4 font-display text-xl font-bold text-white">
+                    {sub.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                    {sub.detail}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
 
           <div className="mt-16 divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {services.map((service, idx) => (

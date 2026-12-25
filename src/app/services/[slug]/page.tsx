@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -6,8 +7,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  MessageCircle,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { getServiceBySlug, services } from "@/data/services";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { Reveal } from "@/components/motion/Reveal";
@@ -134,15 +135,27 @@ export default async function ServiceDetailPage({
                 href={buildWhatsAppUrl(service.whatsappPrompt)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3.5 text-sm font-medium text-white hover:border-teal/50"
+                title="Chat on WhatsApp"
+                aria-label={`Chat on WhatsApp about ${service.title}`}
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#25D366]/45 bg-[#25D366]/14 text-[#25D366] transition-all hover:scale-105 hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#050B1C]"
               >
-                <MessageCircle className="h-4 w-4 text-teal" />
-                <span>WhatsApp</span>
+                <WhatsAppIcon className="h-5 w-5" />
               </a>
             </Reveal>
           </div>
 
-          <Reveal delay={0.14} className="mt-16">
+          <Reveal delay={0.14} className="mt-12">
+            <div className="relative mb-8 aspect-[16/7.5] w-full overflow-hidden rounded-[2rem] border border-white/[0.1] bg-[#050B1C]">
+              <Image
+                src={`/services/${service.slug}.jpg`}
+                alt={`${service.title} 3D illustration`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 90vw"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050B1C]/80 via-transparent to-transparent" />
+            </div>
+
             <div className="grid gap-10 rounded-[2rem] border border-white/[0.09] bg-[#08142B]/80 p-8 sm:p-12 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <h2 className="font-display text-2xl font-bold text-white">

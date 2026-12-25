@@ -184,7 +184,7 @@ function AtmosphereGlow() {
   }, [material]);
 
   return (
-    <mesh scale={1.16}>
+    <mesh scale={1.12}>
       <sphereGeometry args={[GLOBE_RADIUS, 48, 48]} />
       <primitive object={material} attach="material" />
     </mesh>
@@ -322,14 +322,14 @@ export function InteractiveGlobe({
           />
         </mesh>
 
-        {/* Orbital equatorial & tilted subtle rings */}
+        {/* Orbital equatorial & tilted subtle rings framed cleanly inside camera bounds */}
         <mesh rotation={[Math.PI * 0.5, 0, 0.22]}>
-          <torusGeometry args={[GLOBE_RADIUS + 0.36, 0.006, 8, 128]} />
-          <meshBasicMaterial color="#16D9E8" transparent opacity={0.24} />
+          <torusGeometry args={[GLOBE_RADIUS + 0.22, 0.006, 8, 128]} />
+          <meshBasicMaterial color="#16D9E8" transparent opacity={0.26} />
         </mesh>
         <mesh rotation={[Math.PI * 0.42, 0.4, -0.18]}>
-          <torusGeometry args={[GLOBE_RADIUS + 0.52, 0.004, 8, 128]} />
-          <meshBasicMaterial color="#8B5CF6" transparent opacity={0.16} />
+          <torusGeometry args={[GLOBE_RADIUS + 0.34, 0.004, 8, 128]} />
+          <meshBasicMaterial color="#8B5CF6" transparent opacity={0.18} />
         </mesh>
 
         {/* Animated geodesic arcs */}

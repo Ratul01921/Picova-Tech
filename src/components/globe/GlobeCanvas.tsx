@@ -65,12 +65,11 @@ export function GlobeCanvas({ selectedId, onSelect }: GlobeCanvasProps) {
   return (
     <div
       ref={containerRef}
-      className="relative h-[380px] w-full overflow-hidden cursor-grab active:cursor-grabbing sm:h-[490px] lg:h-[580px]"
-      aria-label="Interactive 3D globe showing Bangladesh home base and proposed target markets"
+      className="relative h-[400px] w-full cursor-grab active:cursor-grabbing sm:h-[520px] lg:h-[600px]"
+      aria-label="Interactive 3D globe showing Bangladesh home base and 11 proposed international target markets"
     >
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div className="h-[72%] w-[72%] rounded-full bg-[radial-gradient(circle,rgba(22,217,232,0.16)_0%,rgba(37,99,235,0.11)_46%,transparent_76%)] blur-[64px]" />
-      </div>
+      {/* Clean unclipped radial background fade well inside container */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(22,217,232,0.14)_0%,rgba(37,99,235,0.09)_36%,transparent_66%)]" />
 
       {!mounted ? (
         <GlobeFallback />
@@ -78,8 +77,8 @@ export function GlobeCanvas({ selectedId, onSelect }: GlobeCanvasProps) {
         <GlobeErrorBoundary fallback={<GlobeFallback />}>
           <Canvas
             frameloop={inView ? "always" : "never"}
-            dpr={isMobile ? [1, 1.3] : [1, 1.75]}
-            camera={{ position: [0, 0, isMobile ? 6.6 : 5.85], fov: 44 }}
+            dpr={isMobile ? [1, 1.35] : [1, 1.75]}
+            camera={{ position: [0, 0, isMobile ? 7.6 : 6.75], fov: 42 }}
             gl={{
               antialias: true,
               alpha: true,

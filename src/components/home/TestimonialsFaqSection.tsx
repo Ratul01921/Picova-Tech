@@ -10,6 +10,12 @@ import { Reveal } from "@/components/motion/Reveal";
 
 export function TestimonialsFaqSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [faqCategory, setFaqCategory] = useState<string>("All");
+  const faqCategories = ["All", "Web & eCommerce", "Software & Design", "Marketing", "Process"];
+  const visibleFaqs =
+    faqCategory === "All"
+      ? homeFaqs.slice(0, 8)
+      : homeFaqs.filter((f) => f.category === faqCategory);
   const [name, setName] = useState("");
   const [project, setProject] = useState("");
   const [rating, setRating] = useState<number>(5);
@@ -212,8 +218,29 @@ export function TestimonialsFaqSection() {
                 </p>
               </div>
 
+              <div className="mb-5 flex flex-wrap gap-2">
+                {faqCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setFaqCategory(cat);
+                      setOpenFaq(0);
+                    }}
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                      faqCategory === cat
+                        ? "border-cyan/60 bg-cyan/14 text-white"
+                        : "border-white/10 bg-white/[0.025] text-ink-muted hover:text-white"
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
               <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                {homeFaqs.map((faq, idx) => {
+                {visibleFaqs.map((faq, idx) => {
                   const isOpen = openFaq === idx;
                   return (
                     <div key={faq.question}>

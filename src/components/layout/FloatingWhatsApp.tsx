@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 export function FloatingWhatsApp() {
@@ -9,15 +9,11 @@ export function FloatingWhatsApp() {
       href={buildWhatsAppUrl("Hello Picova Tech! I have a project idea.")}
       target="_blank"
       rel="noopener noreferrer"
+      title="Chat on WhatsApp"
       aria-label="Chat with Picova Tech on WhatsApp"
-      className="group fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-cyan/30 bg-[#0D1B35]/90 px-4 py-3 text-sm font-medium text-white shadow-[0_12px_35px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-300 hover:border-cyan/60 hover:bg-[#132548] sm:bottom-6 sm:right-6"
+      className="fixed bottom-5 right-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full border border-[#25D366]/45 bg-[#0D1B35]/92 text-[#25D366] shadow-[0_12px_35px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#050B1C] sm:bottom-6 sm:right-6"
     >
-      <span className="relative flex h-2.5 w-2.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-70" />
-        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal" />
-      </span>
-      <MessageCircle className="h-4 w-4 text-cyan" />
-      <span className="hidden sm:inline">WhatsApp</span>
+      <WhatsAppIcon className="h-6 w-6" />
     </a>
   );
 }

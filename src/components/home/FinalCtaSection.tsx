@@ -2,8 +2,9 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { MagneticButton } from "@/components/motion/MagneticButton";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { Reveal } from "@/components/motion/Reveal";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
@@ -31,14 +32,14 @@ export function FinalCtaSection() {
               </p>
 
               <h2 className="mt-5 font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white">
-                Let&apos;s Build Something{" "}
-                <span className="text-brand-gradient">Extraordinary.</span>
+                Your Next Big Idea{" "}
+                <span className="text-brand-gradient">Starts Here.</span>
               </h2>
 
               <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-                Have an ambitious idea? Let&apos;s turn it into a powerful
-                digital experience — with a clear plan and honest quote before
-                any work starts.
+                From high-performing eCommerce stores and custom web applications
+                to digital marketing, we help businesses build, launch, and grow
+                with confidence.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -52,16 +53,24 @@ export function FinalCtaSection() {
                   </Link>
                 </MagneticButton>
 
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/[0.04] px-7 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:border-cyan/45 hover:bg-white/[0.08] sm:text-base"
+                >
+                  <span>Explore Your Options</span>
+                </Link>
+
                 <a
                   href={buildWhatsAppUrl(
                     "Hello Picova Tech! I have a project idea and would like to discuss it."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-white/18 bg-white/[0.04] px-7 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:border-teal/50 hover:bg-teal/10 sm:text-base"
+                  title="Chat on WhatsApp"
+                  aria-label="Chat with Picova Tech on WhatsApp"
+                  className="inline-flex h-13 w-13 items-center justify-center rounded-full border border-[#25D366]/45 bg-[#25D366]/14 text-[#25D366] transition-all hover:scale-105 hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#050B1C]"
                 >
-                  <MessageCircle className="h-4 w-4 text-teal" />
-                  <span>WhatsApp Us</span>
+                  <WhatsAppIcon className="h-6 w-6" />
                 </a>
               </div>
             </div>

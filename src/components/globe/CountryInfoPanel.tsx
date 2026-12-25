@@ -4,7 +4,11 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Clock, Compass, MapPin, X } from "lucide-react";
 import { CountryFlag } from "@/components/common/CountryFlag";
-import type { MarketLocation } from "@/data/markets";
+import {
+  universalCollaborationMessage,
+  universalServiceCategories,
+  type MarketLocation,
+} from "@/data/markets";
 import { cn } from "@/lib/utils";
 
 interface CountryInfoPanelProps {
@@ -77,21 +81,25 @@ export function CountryInfoPanel({
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-ink-muted sm:text-[0.96rem]">
+          <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+            {universalCollaborationMessage}
+          </p>
+
+          <p className="mt-2.5 text-xs leading-relaxed text-ink-dim">
             {market.description}
           </p>
 
-          <div className="mt-5 flex items-center gap-2 text-xs text-ink-soft">
+          <div className="mt-4 flex items-center gap-2 text-xs text-ink-soft">
             <Clock className="h-3.5 w-3.5 text-cyan" />
             <span>{market.timezoneNote}</span>
           </div>
 
-          <div className="mt-6 border-t border-white/[0.08] pt-5">
+          <div className="mt-5 border-t border-white/[0.08] pt-5">
             <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ink-dim">
-              {market.isHomeBase ? "Core Capabilities" : "Proposed Service Focus"}
+              All Six Services Available
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {market.focusServices.map((srv) => (
+              {universalServiceCategories.map((srv) => (
                 <span
                   key={srv}
                   className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-ink-soft"
@@ -107,7 +115,7 @@ export function CountryInfoPanel({
               href="/contact"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan transition-colors hover:text-white"
             >
-              <span>Discuss a project</span>
+              <span>Start a project</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
 

@@ -22,10 +22,11 @@ export function CapabilitiesSection() {
               eyebrow="04 · Capabilities"
               title={
                 <>
-                  Everything You Need to{" "}
-                  <span className="text-brand-gradient">Build, Innovate &amp; Grow.</span>
+                  Six Capabilities.{" "}
+                  <span className="text-brand-gradient">One Connected Agency.</span>
                 </>
               }
+              description="Web & eCommerce, mobile apps, custom software, UI/UX design, AI & automation, and digital marketing — crafted with equal rigor."
             />
           </Reveal>
 

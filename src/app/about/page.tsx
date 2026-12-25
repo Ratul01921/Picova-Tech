@@ -225,13 +225,24 @@ export default function AboutPage() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {teamMembers.map((member, idx) => (
-              <Reveal key={member.name} delay={idx * 0.1}>
+          {/* First row: 3 cards (Md Alamin, Md Arif Hasan Awal, Rakib Hosain) */}
+          <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {teamMembers.slice(0, 3).map((member, idx) => (
+              <Reveal key={member.id} delay={idx * 0.06}>
                 <TeamMember member={member} />
               </Reveal>
             ))}
           </div>
+          {/* Second row: 2 centered cards (Shahriar Ratul, Towfik Islam) with exact same width */}
+          {teamMembers.length > 3 ? (
+            <div className="mt-7 grid gap-7 md:grid-cols-2 lg:mx-auto lg:w-[66%]">
+              {teamMembers.slice(3).map((member, idx) => (
+                <Reveal key={member.id} delay={idx * 0.08}>
+                  <TeamMember member={member} />
+                </Reveal>
+              ))}
+            </div>
+          ) : null}
 
           <div className="mt-12">
             <Link

@@ -6,19 +6,19 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Explore genuine client and in-house projects built by Picova Tech: Picobazar, Jamdani Artistry, and Natural Cure BD.",
+    "Explore all 26 published web, Shopify, eCommerce, full-stack, and frontend projects from Picova Tech and our engineering team.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects | Picova Tech",
     description:
-      "Explore genuine client and in-house projects built by Picova Tech: Picobazar, Jamdani Artistry, and Natural Cure BD.",
+      "Explore all 26 published web, Shopify, eCommerce, full-stack, and frontend projects.",
     url: "/projects",
   },
   twitter: {
     card: "summary_large_image",
     title: "Projects | Picova Tech",
     description:
-      "Explore genuine client and in-house projects built by Picova Tech: Picobazar, Jamdani Artistry, and Natural Cure BD.",
+      "Explore all 26 published web, Shopify, eCommerce, full-stack, and frontend projects.",
   },
 };
 
@@ -37,9 +37,9 @@ export default function ProjectsPage() {
               <span className="text-brand-gradient">Everyday Impact.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-              Explore our in-house marketplace partnership and client digital
-              projects — documented honestly with no fabricated metrics or
-              invented case-study figures.
+              Explore Picova Tech builds alongside selected engineering projects
+              from our team&apos;s portfolio — spanning Shopify, custom
+              eCommerce, Next.js, MERN stack, and frontend applications.
             </p>
           </Reveal>
 

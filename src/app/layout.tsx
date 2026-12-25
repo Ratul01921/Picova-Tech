@@ -44,10 +44,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Picova Tech — Build · Innovate · Grow",
+    default: "Picova Tech — Design. Develop. Automate. Grow.",
     template: "%s | Picova Tech",
   },
-  description: siteConfig.description,
+  description:
+    "Picova Tech is a multidisciplinary digital technology agency offering web & eCommerce development, mobile apps, custom software, UI/UX design, AI & automation, and digital marketing.",
   alternates: {
     canonical: "/",
   },
@@ -56,13 +57,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: "Picova Tech — Digital Experiences That Move Businesses Forward",
-    description: siteConfig.description,
+    title: "Picova Tech — Design. Develop. Automate. Grow.",
+    description:
+      "Web & eCommerce development, mobile applications, custom software, UI/UX design, AI & automation, and digital marketing.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Picova Tech — Build · Innovate · Grow",
-    description: siteConfig.description,
+    description:
+      "Web & eCommerce, mobile apps, custom software, UI/UX design, AI automation, and digital marketing.",
   },
   robots: {
     index: true,

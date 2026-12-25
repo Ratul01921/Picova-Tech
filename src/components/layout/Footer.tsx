@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { PicovaLogo } from "@/components/brand/PicovaMark";
 import { siteConfig } from "@/data/site";
 import { services } from "@/data/services";
@@ -135,15 +136,18 @@ export function Footer() {
               </li>
             </ul>
 
-            <a
-              href={buildWhatsAppUrl("Hello Picova Tech! I have a project idea.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition-all hover:border-cyan/40 hover:bg-cyan/10"
-            >
-              <span>Chat on WhatsApp</span>
-              <ArrowUpRight className="h-4 w-4 text-cyan" />
-            </a>
+            <div className="mt-6 flex items-center gap-3">
+              <a
+                href={buildWhatsAppUrl("Hello Picova Tech! I have a project idea.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Chat on WhatsApp"
+                aria-label="Chat with Picova Tech on WhatsApp"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#25D366]/40 bg-[#25D366]/12 text-[#25D366] transition-all hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#050B1C]"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+              </a>
+            </div>
           </div>
         </div>
 
