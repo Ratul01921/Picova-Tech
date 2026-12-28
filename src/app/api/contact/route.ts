@@ -95,7 +95,12 @@ export async function POST(request: NextRequest) {
     const fromEmail =
       process.env.CONTACT_FROM_EMAIL || "Picova Tech <onboarding@resend.dev>";
 
+    const sanitizeHeader = (value: string) => value.replace(/[\r\n]+/g, " ").trim();
+
     if (resendKey) {
+      const replyToEmail = sanitizeHeader(data.email);
+      const emailSubject = sanitizeHeader(`New Inquiry: ${data.service} — ${data.name}`);
+
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -105,8 +110,8 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           from: fromEmail,
           to: [toEmail],
-          reply_to: data.email,
-          subject: `New Inquiry: ${data.service} — ${data.name}`,
+          reply_to: replyToEmail,
+          subject: emailSubject,
           text: formattedMessage,
         }),
       });
@@ -130,7 +135,7 @@ export async function POST(request: NextRequest) {
         delivered: true,
         mode: "email",
         message:
-          "Thank you! Your inquiry has been delivered to our team at info@picovatech.com. We will follow up with next steps shortly.",
+          "Thank you! Your inquiry has been successfully sent to our team. We'll get back to you shortly.",
         whatsappUrl,
       });
     }
