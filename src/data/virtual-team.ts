@@ -230,13 +230,13 @@ export const virtualTeamSteps: VirtualTeamStep[] = [
     number: "02",
     title: "Try",
     description: "start with a 2-week trial for $99.",
-    accent: "#2563EB",
+    accent: "#60A5FA",
   },
   {
     number: "03",
     title: "Continue",
     description: "move to a monthly plan if you are happy.",
-    accent: "#8B5CF6",
+    accent: "#C4B5FD",
   },
 ];
 
