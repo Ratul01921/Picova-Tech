@@ -73,6 +73,9 @@ export async function POST(request: NextRequest) {
       data.phone ? `Phone: ${data.phone}` : null,
       data.company ? `Company: ${data.company}` : null,
       `Service: ${data.service}`,
+      data.service === "Virtual Team" && data.virtualTeamPackage
+        ? `Virtual Team Package: ${data.virtualTeamPackage}`
+        : null,
       data.budget ? `Budget: ${data.budget}` : null,
       `Project details: ${data.message}`,
     ]
@@ -81,7 +84,9 @@ export async function POST(request: NextRequest) {
 
     const whatsappUrl = buildWhatsAppUrl(formattedMessage);
     const mailtoUrl = buildMailtoUrl(
-      `Project Inquiry — ${data.service} (${data.name})`,
+      data.service === "Virtual Team" && data.virtualTeamPackage
+        ? `Virtual Team Inquiry — ${data.virtualTeamPackage} (${data.name})`
+        : `Project Inquiry — ${data.service} (${data.name})`,
       formattedMessage
     );
 

@@ -258,6 +258,30 @@ export default async function ServiceDetailPage({
             </div>
           ) : null}
 
+          {service.slug === "digital-marketing" ? (
+            <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl border border-cyan/30 bg-gradient-to-r from-[#0D1F40] via-[#08142B] to-[#050B1C] p-7 sm:flex-row sm:items-center sm:p-8">
+              <div>
+                <p className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-cyan">
+                  Ongoing Monthly Support
+                </p>
+                <h2 className="mt-2 font-display text-xl font-bold text-white sm:text-2xl">
+                  Need ongoing Google Ads, Reels, and store updates?
+                </h2>
+                <p className="mt-1.5 text-sm text-ink-muted">
+                  Explore our Virtual Team monthly plans from $399/month, or try
+                  us for 2 weeks for $99.
+                </p>
+              </div>
+              <Link
+                href="/virtual-team"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#16D9E8] px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
+              >
+                <span>View Virtual Team</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          ) : null}
+
           <div className="mt-14 flex items-center justify-between border-t border-white/[0.08] pt-8">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-dim">
               Next Capability

@@ -121,7 +121,7 @@ export function CountryInfoPanel({
 
             {!market.isHomeBase ? (
               <span className="text-[0.68rem] text-ink-dim">
-                Proposed market · No local office
+                Remote collaboration · Dhaka base
               </span>
             ) : null}
           </div>

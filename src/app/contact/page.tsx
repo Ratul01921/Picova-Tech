@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
@@ -54,7 +55,13 @@ export default function ContactPage() {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12">
           <Reveal delay={0.08} className="lg:col-span-7">
-            <ContactForm />
+            <Suspense
+              fallback={
+                <div className="h-[520px] rounded-[2rem] border border-white/[0.1] bg-[#08142B]/85 p-9" />
+              }
+            >
+              <ContactForm />
+            </Suspense>
           </Reveal>
 
           <Reveal delay={0.14} className="space-y-6 lg:col-span-5">

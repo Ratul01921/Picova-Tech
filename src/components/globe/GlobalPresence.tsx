@@ -84,11 +84,9 @@ export function GlobalPresence() {
 
           <Reveal delay={0.1} className="min-w-0 lg:col-span-5">
             <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-              Creating digital solutions for ambitious businesses across borders.
-              Drag the globe, tap any glowing marker, or scroll through our 12
-              configured markets below — anchored in{" "}
-              <span className="text-ink-soft">Bangladesh</span> with 11 proposed
-              international markets.
+              Based in Dhaka, available to businesses in the UK, USA and beyond.
+              Drag the globe, tap any glowing marker, or browse the regions we
+              work across below.
             </p>
           </Reveal>
         </div>
@@ -173,9 +171,7 @@ export function GlobalPresence() {
             />
 
             <p className="text-xs leading-relaxed text-ink-dim">
-              Bangladesh is Picova Tech&apos;s verified home base. All other 11
-              countries are proposed/addressable international markets — not
-              verified offices or active client locations.
+              Based in Dhaka, available to businesses in the UK, USA and beyond.
             </p>
           </div>
         </div>

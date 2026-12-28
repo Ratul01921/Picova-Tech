@@ -5,16 +5,17 @@ import { projects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
-    "",
-    "/about",
-    "/services",
-    "/projects",
-    "/careers",
-    "/contact",
-  ].map((path) => ({
+    { path: "", priority: 1 },
+    { path: "/about", priority: 0.8 },
+    { path: "/services", priority: 0.8 },
+    { path: "/virtual-team", priority: 0.9 },
+    { path: "/projects", priority: 0.8 },
+    { path: "/careers", priority: 0.8 },
+    { path: "/contact", priority: 0.8 },
+  ].map(({ path, priority }) => ({
     url: `${siteConfig.url}${path}`,
     changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.8,
+    priority,
   }));
 
   const serviceRoutes = services.map((s) => ({

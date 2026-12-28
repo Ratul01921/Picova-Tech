@@ -28,6 +28,12 @@ export const contactInquirySchema = z.object({
     .trim()
     .min(2, "Please select a service.")
     .max(80),
+  virtualTeamPackage: z
+    .string()
+    .trim()
+    .max(40)
+    .optional()
+    .or(z.literal("")),
   budget: z
     .string()
     .trim()

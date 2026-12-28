@@ -1,10 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, ChevronDown, Mail, MessageCircle, Send } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { AlertCircle, Calendar, CheckCircle2, ChevronDown, Mail, MessageCircle, Send } from "lucide-react";
 import { services } from "@/data/services";
+import {
+  virtualTeamBookingUrl,
+  virtualTeamPackageOptions,
+  type VirtualTeamPackageId,
+} from "@/data/virtual-team";
 import { contactInquirySchema } from "@/lib/validation";
 import { cn } from "@/lib/utils";
+
+const VIRTUAL_TEAM_SERVICE = "Virtual Team";
+const serviceOptions = [
+  ...services.map((s) => ({ key: s.slug, label: s.title })),
+  { key: "virtual-team", label: VIRTUAL_TEAM_SERVICE },
+];
+
+const validPackages = new Set<string>(virtualTeamPackageOptions.map((p) => p.id));
 
 const budgetOptions = [
   "Not sure yet",
@@ -26,13 +40,30 @@ interface ApiResponse {
 }
 
 export function ContactForm({ defaultService }: { defaultService?: string }) {
+  const searchParams = useSearchParams();
+  const qpService = searchParams.get("service")?.trim() ?? "";
+  const qpPackage = searchParams.get("package")?.trim() ?? "";
+  const qpIntent = searchParams.get("intent")?.trim() ?? "";
+
+  const matchedService = serviceOptions.find(
+    (opt) => opt.label.toLowerCase() === qpService.toLowerCase()
+  )?.label;
+  const matchedPkg = virtualTeamPackageOptions.find(
+    (p) => p.id.toLowerCase() === qpPackage.toLowerCase()
+  )?.id;
+  const isConsultation = qpIntent === "consultation";
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [service, setService] = useState(
-    defaultService || services[0].title
+    matchedPkg || isConsultation
+      ? VIRTUAL_TEAM_SERVICE
+      : matchedService || defaultService || services[0].title
   );
+  const [virtualTeamPackage, setVirtualTeamPackage] =
+    useState<VirtualTeamPackageId>(matchedPkg ?? "Growth");
   const [budget, setBudget] = useState(budgetOptions[0]);
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
@@ -40,6 +71,8 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<ApiResponse | null>(null);
+
+  const isVirtualTeam = service === VIRTUAL_TEAM_SERVICE;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,6 +85,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       phone,
       company,
       service,
+      virtualTeamPackage: isVirtualTeam ? virtualTeamPackage : "",
       budget,
       message,
       website,
@@ -130,13 +164,18 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
           What would you like to build?
         </span>
         <div className="mt-3 flex flex-wrap gap-2">
-          {services.map((item) => {
-            const active = service === item.title;
+          {serviceOptions.map((item) => {
+            const active = service === item.label;
             return (
               <button
-                key={item.slug}
+                key={item.key}
                 type="button"
-                onClick={() => setService(item.title)}
+                onClick={() => {
+                  setService(item.label);
+                  if (item.label === VIRTUAL_TEAM_SERVICE && !validPackages.has(virtualTeamPackage)) {
+                    setVirtualTeamPackage("Growth");
+                  }
+                }}
                 aria-pressed={active}
                 className={cn(
                   "rounded-full border px-3.5 py-2 text-xs font-medium transition-all sm:text-sm",
@@ -145,12 +184,62 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
                     : "border-white/10 bg-white/[0.03] text-ink-muted hover:border-white/25 hover:text-white"
                 )}
               >
-                {item.title}
+                {item.label}
               </button>
             );
           })}
         </div>
       </div>
+
+      {/* Virtual Team package selector */}
+      {isVirtualTeam ? (
+        <div className="rounded-2xl border border-cyan/25 bg-cyan/[0.05] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="block text-xs font-medium uppercase tracking-[0.16em] text-cyan">
+              Select Virtual Team Package
+            </span>
+            {virtualTeamBookingUrl ? (
+              <a
+                href={virtualTeamBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan hover:text-white"
+              >
+                <Calendar className="h-3.5 w-3.5" />
+                <span>Book a free 15-minute call</span>
+              </a>
+            ) : isConsultation ? (
+              <span className="text-xs text-ink-soft">
+                Request your free 15-minute call below
+              </span>
+            ) : null}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {virtualTeamPackageOptions.map((pkg) => {
+              const active = virtualTeamPackage === pkg.id;
+              return (
+                <button
+                  key={pkg.id}
+                  type="button"
+                  onClick={() => setVirtualTeamPackage(pkg.id)}
+                  aria-pressed={active}
+                  className={cn(
+                    "flex flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition-all",
+                    active
+                      ? "border-cyan bg-cyan/15 text-white shadow-[0_0_18px_rgba(22,217,232,0.14)]"
+                      : "border-white/12 bg-[#050B1C]/75 text-ink-muted hover:border-white/30 hover:text-white"
+                  )}
+                >
+                  <span className="text-sm font-semibold">{pkg.label}</span>
+                  <span className="mt-0.5 text-[0.7rem] text-ink-dim">
+                    {pkg.priceNote}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>

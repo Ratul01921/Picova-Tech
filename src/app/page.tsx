@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { GlobalPresence } from "@/components/globe/GlobalPresence";
 import { AboutSection } from "@/components/home/AboutSection";
 import { CapabilitiesSection } from "@/components/capabilities/CapabilitiesSection";
+import { VirtualTeamBanner } from "@/components/home/VirtualTeamBanner";
 import { FeaturedProjects } from "@/components/projects/FeaturedProjects";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { TechnologyMarquee } from "@/components/technology/TechnologyMarquee";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <GlobalPresence />
       <AboutSection />
       <CapabilitiesSection />
+      <VirtualTeamBanner />
       <FeaturedProjects />
       <WhyChooseSection />
       <TechnologyMarquee />

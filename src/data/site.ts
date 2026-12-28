@@ -38,6 +38,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "Virtual Team", href: "/virtual-team" },
     { label: "Projects", href: "/projects" },
     { label: "Careers", href: "/careers" },
   ],
