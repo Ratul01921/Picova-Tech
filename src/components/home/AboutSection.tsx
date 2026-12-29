@@ -31,12 +31,12 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-t border-white/[0.06] bg-[#050B1C] py-24 lg:py-32"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#050B1C] py-12 md:py-16 lg:py-20"
     >
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[380px] w-[380px] rounded-full bg-[#8B5CF6]/10 blur-[130px]" />
 
       <div className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Editorial lead & artwork */}
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <Reveal>
@@ -50,8 +50,8 @@ export function AboutSection() {
             </Reveal>
 
             {/* Architectural geometric studio composition */}
-            <Reveal delay={0.14} className="mt-10">
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#08142B] p-8 sm:p-10">
+            <Reveal delay={0.14} className="mt-6 lg:mt-7">
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#08142B] p-6 sm:p-7">
                 <div className="grid-backdrop pointer-events-none absolute inset-0 opacity-40" />
                 <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-cyan/15 blur-[60px]" />
                 <div className="pointer-events-none absolute -bottom-14 -left-10 h-44 w-44 rounded-full bg-violet/20 blur-[65px]" />
@@ -97,7 +97,7 @@ export function AboutSection() {
             </Reveal>
 
             {/* Mission & Vision asymmetric duo */}
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-7">
               <Reveal delay={0.14}>
                 <div className="h-full rounded-2xl border border-white/[0.09] bg-[#08142B]/70 p-6">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cyan/25 bg-cyan/10 text-cyan">
@@ -131,8 +131,8 @@ export function AboutSection() {
             </div>
 
             {/* Core values hairline ledger */}
-            <Reveal delay={0.22} className="mt-10">
-              <div className="grid gap-x-8 gap-y-5 border-t border-white/[0.08] pt-8 sm:grid-cols-2">
+            <Reveal delay={0.22} className="mt-6 lg:mt-7">
+              <div className="grid gap-x-8 gap-y-4 border-t border-white/[0.08] pt-6 sm:grid-cols-2">
                 {values.map((val) => (
                   <div key={val.index} className="flex gap-4">
                     <span className="font-mono text-xs text-cyan pt-1">
@@ -152,7 +152,7 @@ export function AboutSection() {
 
               <Link
                 href="/about"
-                className="group mt-10 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-cyan"
+                className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-cyan lg:mt-7"
               >
                 <span>Read our full story & meet leadership</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

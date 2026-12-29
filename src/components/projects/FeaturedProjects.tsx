@@ -149,7 +149,7 @@ export function FeaturedProjects() {
   return (
     <section
       id="projects"
-      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#050B1C] py-24 lg:py-32"
+      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#050B1C] py-12 md:py-16 lg:py-20"
     >
       <div className="pointer-events-none absolute left-1/4 top-20 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(22,217,232,0.08)_0%,transparent_70%)]" />
 
@@ -176,7 +176,7 @@ export function FeaturedProjects() {
         </div>
 
         {/* Scroll-driven Sticky Stacked Portfolio */}
-        <div className="mt-14 space-y-6 lg:space-y-0">
+        <div className="mt-8 space-y-5 lg:mt-9 lg:space-y-0">
           {featuredProjects.map((project, idx) => (
             <StickyStackCard
               key={project.id}
@@ -189,7 +189,7 @@ export function FeaturedProjects() {
         </div>
 
         {/* Prominent View All Projects CTA */}
-        <div className="mt-14 flex flex-col items-center justify-center gap-4 text-center sm:mt-16">
+        <div className="mt-9 flex flex-col items-center justify-center gap-4 text-center sm:mt-10">
           <p className="text-sm text-ink-muted">
             Explore all 26 published builds across Shopify, WordPress, Full-Stack &amp; Frontend.
           </p>

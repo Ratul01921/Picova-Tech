@@ -9,7 +9,7 @@ export function TeamSection() {
   return (
     <section
       id="team"
-      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#050B1C] py-24 lg:py-32"
+      className="relative w-full scroll-mt-20 overflow-x-clip border-t border-white/[0.06] bg-[#050B1C] py-12 md:py-16 lg:py-20"
     >
       <div className="pointer-events-none absolute -left-32 top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.12)_0%,transparent_70%)]" />
 
@@ -36,7 +36,7 @@ export function TeamSection() {
         </div>
 
         {/* Homepage shows strictly the 2 verified leadership members */}
-        <div className="mt-14 grid gap-7 md:grid-cols-2 lg:mx-auto lg:max-w-[980px]">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:mx-auto lg:mt-9 lg:max-w-[920px]">
           {homepageTeamMembers.map((member, idx) => (
             <Reveal key={member.id} delay={0.08 * idx}>
               <TeamMember member={member} />
@@ -45,7 +45,7 @@ export function TeamSection() {
         </div>
 
         {/* Prominent CTA to view all 5 members on About Us */}
-        <Reveal delay={0.18} className="mt-12 flex justify-center">
+        <Reveal delay={0.18} className="mt-7 flex justify-center lg:mt-8">
           <Link
             href="/about#leadership"
             className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-cyan/50 hover:bg-cyan/10 sm:text-base"

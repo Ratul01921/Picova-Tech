@@ -12,7 +12,7 @@ export function VirtualTeamPricingSection() {
   return (
     <section
       id="virtual-team-pricing"
-      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-24 lg:py-32"
+      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-12 md:py-16 lg:py-20"
     >
       <div className="pointer-events-none absolute -left-24 top-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(22,217,232,0.1)_0%,transparent_70%)]" />
       <div className="pointer-events-none absolute right-0 top-1/3 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.1)_0%,transparent_70%)]" />
@@ -37,7 +37,7 @@ export function VirtualTeamPricingSection() {
         </div>
 
         {/* 3 Monthly Plan Cards */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 lg:mt-9 lg:grid-cols-3 lg:gap-6">
           {virtualTeamPlans.map((plan) => (
             <article
               key={plan.id}
@@ -102,7 +102,7 @@ export function VirtualTeamPricingSection() {
         </div>
 
         {/* $49 Trial Banner */}
-        <div className="mt-8 overflow-hidden rounded-[2rem] border border-cyan/30 bg-gradient-to-r from-[#0D1F40] via-[#08142B] to-[#1A1338] p-7 sm:p-9">
+        <div className="mt-6 overflow-hidden rounded-[2rem] border border-cyan/30 bg-gradient-to-r from-[#0D1F40] via-[#08142B] to-[#1A1338] p-6 sm:p-7">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="min-w-0">
               <span className="inline-flex items-center gap-2 rounded-full border border-cyan/35 bg-cyan/12 px-3 py-1 font-mono text-[0.64rem] uppercase tracking-[0.18em] text-cyan">
@@ -129,7 +129,7 @@ export function VirtualTeamPricingSection() {
         </div>
 
         {/* Conditions & Secondary Link */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-7 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center">
           <p className="max-w-3xl text-xs leading-relaxed text-ink-dim">
             {virtualTeamPricingNotes.allocationNote}{" "}
             {virtualTeamPricingNotes.exclusionNote}

@@ -66,7 +66,7 @@ export function ProcessTimeline() {
     <section
       ref={sectionRef}
       id="process"
-      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-24 lg:py-32"
+      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-12 md:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -91,7 +91,7 @@ export function ProcessTimeline() {
         </div>
 
         {/* Horizontal Connected Timeline — Desktop */}
-        <div className="mt-16 hidden lg:block">
+        <div className="mt-10 hidden lg:block">
           <div className="relative">
             {/* Base track */}
             <div className="absolute left-[10%] right-[10%] top-[22px] h-px bg-white/12" />
@@ -148,7 +148,7 @@ export function ProcessTimeline() {
           </div>
 
           {/* Active Stage Showcase Panel */}
-          <div className="mt-12">
+          <div className="mt-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.number}
@@ -186,7 +186,7 @@ export function ProcessTimeline() {
         </div>
 
         {/* Connected Vertical Timeline — Mobile & Tablet */}
-        <div className="relative mt-12 pl-9 lg:hidden">
+        <div className="relative mt-8 pl-9 lg:hidden">
           <div className="absolute bottom-8 left-[13px] top-8 w-px bg-gradient-to-b from-cyan via-violet to-orange" />
           <div className="space-y-6">
             {stages.map((stage) => (

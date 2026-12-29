@@ -62,7 +62,7 @@ const differentiators = [
 
 export function WhyChooseSection() {
   return (
-    <section className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-24 lg:py-32">
+    <section className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-12 md:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
@@ -82,7 +82,7 @@ export function WhyChooseSection() {
             <div className="divide-y divide-white/[0.09] border-y border-white/[0.09]">
               {differentiators.map((item, idx) => (
                 <Reveal key={item.number} delay={0.06 * idx}>
-                  <div className="group grid items-start gap-5 py-8 transition-all duration-300 hover:translate-x-1 sm:grid-cols-12 sm:items-center sm:py-10">
+                  <div className="group grid items-start gap-4 py-6 transition-all duration-300 hover:translate-x-1 sm:grid-cols-12 sm:items-center sm:py-7">
                     <div className="flex items-center gap-4 sm:col-span-5">
                       <span style={{ color: item.accent }} className="shrink-0">
                         {item.symbol}

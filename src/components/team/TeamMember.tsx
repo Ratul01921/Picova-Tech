@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 export function TeamMember({ member }: { member: TeamMemberData }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#08142B]/84 transition-colors duration-300 hover:border-white/24">
-      {/* Consistent 4:5 portrait framing with subtle unified dark studio toning */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden">
+      {/* Compact portrait framing with faces clearly visible and unified studio toning */}
+      <div className="relative h-[240px] w-full overflow-hidden sm:h-[260px] lg:h-[290px]">
         <Image
           src={member.image}
           alt={member.imageAlt}
@@ -22,27 +22,27 @@ export function TeamMember({ member }: { member: TeamMemberData }) {
         <div className="absolute -inset-x-px -bottom-px top-0 bg-gradient-to-t from-[#08142B] via-[#08142B]/15 to-transparent" />
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+      <div className="flex flex-1 flex-col justify-between p-5">
         <div>
           <span
-            className="font-mono text-[0.65rem] uppercase tracking-[0.18em]"
+            className="font-mono text-[0.64rem] uppercase tracking-[0.18em]"
             style={{ color: member.accent }}
           >
             {member.role}
           </span>
-          <h3 className="mt-2.5 font-display text-2xl font-bold text-white">
+          <h3 className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
             {member.name}
           </h3>
-          <p className="mt-1 text-xs font-medium text-ink-dim">
+          <p className="mt-0.5 text-xs font-medium text-ink-dim">
             {member.affiliations}
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
             {member.bio}
           </p>
         </div>
 
         {(member.linkedin || member.facebook || member.portfolio) ? (
-          <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/[0.08] pt-4">
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/[0.08] pt-3.5">
             {member.linkedin ? (
               <a
                 href={member.linkedin}

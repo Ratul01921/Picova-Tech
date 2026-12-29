@@ -48,7 +48,7 @@ export function TestimonialsFaqSection() {
   return (
     <section
       id="reviews"
-      className="relative overflow-hidden border-t border-white/[0.06] bg-[#08142B] py-24 lg:py-32"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#08142B] py-12 md:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10">
         {/* Aligned header row locking form card and first FAQ divider onto exact same baseline */}
@@ -81,7 +81,7 @@ export function TestimonialsFaqSection() {
           </Reveal>
         </div>
 
-        <div className="mt-8 grid items-start gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-6 grid items-start gap-10 lg:mt-7 lg:grid-cols-12 lg:gap-12">
           {/* Honest Client Review Composer — ZERO fabricated testimonials */}
           <div className="lg:col-span-5">
             <Reveal>

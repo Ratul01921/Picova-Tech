@@ -64,7 +64,7 @@ export function GlobalPresence() {
     <section
       ref={sectionRef}
       id="global-presence"
-      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-24 lg:py-32"
+      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-12 md:py-16 lg:py-20"
     >
       <div className="pointer-events-none absolute right-0 top-20 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(22,217,232,0.09)_0%,transparent_70%)]" />
 
@@ -91,7 +91,7 @@ export function GlobalPresence() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-7 grid items-center gap-7 lg:mt-8 lg:grid-cols-12 lg:gap-8">
           {/* Interactive 3D Globe + Scrollable 12-Country Selector */}
           <div className="min-w-0 lg:col-span-7">
             {shouldLoadGlobe ? (

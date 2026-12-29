@@ -42,7 +42,7 @@ export function Footer() {
     <footer className="relative border-t border-white/[0.08] bg-[#040816]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan/40 to-transparent" />
 
-      <div className="mx-auto w-full max-w-[1400px] px-5 pb-10 pt-20 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1400px] px-5 pb-8 pt-12 sm:px-8 lg:px-10 lg:pt-14">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link href="/" className="inline-block">
@@ -153,7 +153,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 text-xs text-ink-dim sm:flex-row sm:items-center sm:pr-40">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-ink-dim sm:flex-row sm:items-center sm:pr-40">
           <p>
             © {siteConfig.established} {siteConfig.name}. All rights reserved.
           </p>

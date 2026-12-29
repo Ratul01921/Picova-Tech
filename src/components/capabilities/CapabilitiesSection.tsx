@@ -11,7 +11,7 @@ export function CapabilitiesSection() {
   return (
     <section
       id="services"
-      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-24 lg:py-32"
+      className="relative w-full overflow-x-clip border-t border-white/[0.06] bg-[#08142B] py-12 md:py-16 lg:py-20"
     >
       <div className="pointer-events-none absolute left-1/2 top-16 h-[340px] w-[760px] -translate-x-1/2 rounded-full bg-[#2563EB]/9 blur-[140px]" />
 
@@ -42,7 +42,7 @@ export function CapabilitiesSection() {
         </div>
 
         {/* Asymmetric editorial bento — zero repetitive card sizes */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid gap-5 lg:mt-9 lg:grid-cols-12 lg:gap-6">
           {/* Featured large flagship service */}
           <Reveal className="lg:col-span-7">
             <ServiceFeature service={web} isFeatured />

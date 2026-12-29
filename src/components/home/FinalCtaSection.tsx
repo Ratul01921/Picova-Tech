@@ -40,11 +40,11 @@ export function FinalCtaSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/[0.06] bg-[#050B1C] py-24 lg:py-36"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#050B1C] py-12 md:py-16 lg:py-20"
     >
       <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <Reveal>
-          <div className="glass-panel relative overflow-hidden rounded-[2.5rem] px-7 py-16 text-center sm:px-14 sm:py-24">
+          <div className="glass-panel relative overflow-hidden rounded-[2.5rem] px-6 py-11 text-center sm:px-12 sm:py-14">
             {loadCanvas ? <CtaAuroraCanvas /> : null}
             <div className="pointer-events-none absolute -left-20 top-0 h-56 w-56 rounded-full bg-cyan/15 blur-[85px]" />
             <div className="pointer-events-none absolute -right-20 bottom-0 h-56 w-56 rounded-full bg-violet/18 blur-[85px]" />
