@@ -35,11 +35,11 @@ export function TeamSection() {
           </Reveal>
         </div>
 
-        {/* Homepage shows strictly the 2 verified leadership members */}
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:mx-auto lg:mt-9 lg:max-w-[920px]">
+        {/* Homepage shows strictly the 2 verified leadership members in compact horizontal cards */}
+        <div className="mt-8 grid gap-6 lg:mt-9 lg:grid-cols-2">
           {homepageTeamMembers.map((member, idx) => (
             <Reveal key={member.id} delay={0.08 * idx}>
-              <TeamMember member={member} />
+              <TeamMember member={member} variant="horizontal" />
             </Reveal>
           ))}
         </div>

@@ -41,7 +41,7 @@ export const teamMembers: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/alamin433545/",
     facebook: "https://www.facebook.com/alamin433545",
     accent: "#16D9E8",
-    objectPosition: "object-top",
+    objectPosition: "object-[50%_20%]",
     displayOrder: 1,
     showOnHomepage: true,
   },

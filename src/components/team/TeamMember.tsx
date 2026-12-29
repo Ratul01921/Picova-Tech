@@ -3,26 +3,55 @@ import { ExternalLink, Globe } from "lucide-react";
 import type { TeamMember as TeamMemberData } from "@/data/team";
 import { cn } from "@/lib/utils";
 
-export function TeamMember({ member }: { member: TeamMemberData }) {
+export function TeamMember({
+  member,
+  variant = "vertical",
+}: {
+  member: TeamMemberData;
+  variant?: "vertical" | "horizontal";
+}) {
+  const isHorizontal = variant === "horizontal";
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#08142B]/84 transition-colors duration-300 hover:border-white/24">
-      {/* Compact portrait framing with faces clearly visible and unified studio toning */}
-      <div className="relative h-[240px] w-full overflow-hidden sm:h-[260px] lg:h-[290px]">
+    <article
+      className={cn(
+        "group flex h-full overflow-hidden rounded-[1.75rem] border border-white/[0.09] bg-[#08142B]/88 transition-colors duration-300 hover:border-white/24",
+        isHorizontal ? "flex-col sm:flex-row" : "flex-col"
+      )}
+    >
+      {/* Natural portrait aspect framing so head, face & shoulders are never cropped */}
+      <div
+        className={cn(
+          "relative shrink-0 overflow-hidden bg-[#0D1B35]",
+          isHorizontal
+            ? "aspect-[4/5] w-full sm:aspect-auto sm:min-h-[290px] sm:w-[205px] lg:w-[225px]"
+            : "aspect-[4/5] w-full"
+        )}
+      >
         <Image
           src={member.image}
           alt={member.imageAlt}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes={
+            isHorizontal
+              ? "(max-width: 640px) 100vw, 240px"
+              : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          }
           className={cn(
-            "object-cover brightness-[0.86] contrast-[1.06] saturate-[0.82] transition-all duration-700 group-hover:scale-[1.04] group-hover:brightness-95 group-hover:saturate-100",
+            "object-cover brightness-[0.98] contrast-[1.03] transition-transform duration-700 group-hover:scale-[1.03]",
             member.objectPosition || "object-top"
           )}
         />
-        <div className="absolute -inset-px bg-[#050B1C]/26 mix-blend-multiply" />
-        <div className="absolute -inset-x-px -bottom-px top-0 bg-gradient-to-t from-[#08142B] via-[#08142B]/15 to-transparent" />
+        {/* Subtle bottom edge blend only — keeps faces & clothing bright and clear */}
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#08142B]/75 via-[#08142B]/15 to-transparent",
+            isHorizontal ? "h-16 sm:h-14" : "h-20"
+          )}
+        />
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <span
             className="font-mono text-[0.64rem] uppercase tracking-[0.18em]"
@@ -36,7 +65,7 @@ export function TeamMember({ member }: { member: TeamMemberData }) {
           <p className="mt-0.5 text-xs font-medium text-ink-dim">
             {member.affiliations}
           </p>
-          <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
             {member.bio}
           </p>
         </div>
