@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, Headphones } from "lucide-react";
+import { virtualTeamPlans, virtualTeamTrial } from "@/data/virtual-team";
 
 const highlights = [
   "Shopify & WooCommerce support",
@@ -31,9 +32,10 @@ export function VirtualTeamBanner() {
               </h2>
 
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                Shopify and WooCommerce updates, product uploads, short videos
-                and Google Ads, handled by one team. From $399/month — or try us
-                for 2 weeks for $99.
+                Shopify, WordPress, custom web development, UI/UX, AI
+                automation, and digital marketing — handled by one team. From{" "}
+                {virtualTeamPlans[0].priceLabel}/month — or try us for 2 weeks (
+                {virtualTeamTrial.hours}) for {virtualTeamTrial.priceLabel}.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-soft sm:text-sm">
@@ -58,7 +60,7 @@ export function VirtualTeamBanner() {
                 href="/contact?service=Virtual+Team&package=Trial"
                 className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-ink-soft transition-colors hover:border-cyan/40 hover:text-white"
               >
-                Try 2 weeks for $99
+                {virtualTeamTrial.ctaLabel}
               </Link>
             </div>
           </div>

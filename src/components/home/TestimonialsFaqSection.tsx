@@ -55,7 +55,7 @@ export function TestimonialsFaqSection() {
         <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan">
-              10 · Client Reviews
+              11 · Client Reviews
             </p>
             <h2 className="mt-4 text-balance font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
               How Was It Working With Us?
@@ -69,7 +69,7 @@ export function TestimonialsFaqSection() {
 
           <Reveal delay={0.08} className="hidden lg:col-span-7 lg:block">
             <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan">
-              11 · Frequently Asked
+              12 · Frequently Asked
             </p>
             <h2 className="mt-4 text-balance font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
               Clear Answers Before We Begin.
@@ -207,7 +207,7 @@ export function TestimonialsFaqSection() {
             <Reveal delay={0.08}>
               <div className="mb-8 lg:hidden">
                 <p className="font-mono text-xs uppercase tracking-[0.24em] text-cyan">
-                  11 · Frequently Asked
+                  12 · Frequently Asked
                 </p>
                 <h2 className="mt-4 text-balance font-display text-[clamp(1.85rem,3.2vw,2.7rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
                   Clear Answers Before We Begin.

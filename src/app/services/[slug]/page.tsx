@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { getServiceBySlug, services } from "@/data/services";
+import { virtualTeamPlans, virtualTeamTrial } from "@/data/virtual-team";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { Reveal } from "@/components/motion/Reveal";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
@@ -268,8 +269,10 @@ export default async function ServiceDetailPage({
                   Need ongoing Google Ads, Reels, and store updates?
                 </h2>
                 <p className="mt-1.5 text-sm text-ink-muted">
-                  Explore our Virtual Team monthly plans from $399/month, or try
-                  us for 2 weeks for $99.
+                  Explore our Virtual Team monthly plans from{" "}
+                  {virtualTeamPlans[0].priceLabel}/month (
+                  {virtualTeamPlans[0].teamHours} hrs), or try us for 2 weeks (
+                  {virtualTeamTrial.hours}) for {virtualTeamTrial.priceLabel}.
                 </p>
               </div>
               <Link

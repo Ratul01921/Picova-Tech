@@ -67,7 +67,7 @@ export function WhyChooseSection() {
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <SectionHeading
-              eyebrow="06 · Why Picova Tech"
+              eyebrow="07 · Why Picova Tech"
               title={
                 <>
                   Built Around Your Vision.{" "}

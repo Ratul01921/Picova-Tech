@@ -17,7 +17,7 @@ export function TeamSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="09 · Team & Leadership"
+              eyebrow="10 · Team & Leadership"
               title={
                 <>
                   The People Behind{" "}

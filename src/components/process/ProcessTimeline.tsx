@@ -72,7 +72,7 @@ export function ProcessTimeline() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="08 · Process"
+              eyebrow="09 · Process"
               title={
                 <>
                   Simple Process.{" "}

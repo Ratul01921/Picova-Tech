@@ -74,18 +74,20 @@ export function Footer() {
               Navigation
             </h3>
             <ul className="mt-5 space-y-3 text-sm text-ink-muted">
-              {[...siteConfig.navigation, { label: "Contact", href: "/contact" }].map(
-                (item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="transition-colors hover:text-cyan"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                )
-              )}
+              {[
+                ...siteConfig.navigation,
+                { label: "Careers", href: "/careers" },
+                { label: "Contact", href: "/contact" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="transition-colors hover:text-cyan"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -130,9 +132,9 @@ export function Footer() {
                   <span>{siteConfig.phoneDisplay}</span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-violet" />
-                <span>{siteConfig.location} (Home Base)</span>
+              <li className="inline-flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-violet" />
+                <span>{siteConfig.location}</span>
               </li>
             </ul>
 

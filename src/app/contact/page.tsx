@@ -127,7 +127,7 @@ export default function ContactPage() {
                     <MapPin className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-xs text-ink-dim">Home Base</p>
+                    <p className="text-xs text-ink-dim">Location</p>
                     <p className="mt-0.5 font-medium text-white">
                       {siteConfig.location} (UTC+6)
                     </p>

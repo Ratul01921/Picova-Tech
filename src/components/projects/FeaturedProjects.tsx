@@ -157,7 +157,7 @@ export function FeaturedProjects() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="05 · Featured Work"
+              eyebrow="06 · Featured Work"
               title={
                 <>
                   Selected Work.{" "}

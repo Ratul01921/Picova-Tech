@@ -9,7 +9,7 @@ export const siteConfig = {
   phoneRaw: "01575847515",
   phoneHref: "tel:+8801575847515",
   whatsappHref: "https://wa.me/8801575847515",
-  location: "Bangladesh",
+  location: "Motijheel, Dhaka, Bangladesh 1000",
   description:
     "Picova Tech is a digital solutions and software development company established in 2026. We design and engineer modern websites, mobile apps, custom software, UI/UX systems, AI automation, and digital growth strategies.",
   socials: [
@@ -36,10 +36,9 @@ export const siteConfig = {
   ],
   navigation: [
     { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Services", href: "/services" },
     { label: "Virtual Team", href: "/virtual-team" },
+    { label: "Services", href: "/services" },
     { label: "Projects", href: "/projects" },
-    { label: "Careers", href: "/careers" },
+    { label: "About", href: "/about" },
   ],
 } as const;

@@ -7,20 +7,20 @@ import {
   Calendar,
   Check,
   Clock,
+  Code2,
   ExternalLink,
   Inbox,
   Layers,
   Megaphone,
   Minus,
-  Share2,
-  ShieldCheck,
+  Palette,
   Sparkles,
   Store,
-  Video,
 } from "lucide-react";
 import { getProjectBySlug } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import {
+  virtualTeamCapabilitiesList,
   virtualTeamComparisonRows,
   virtualTeamConsultationHref,
   virtualTeamHero,
@@ -61,12 +61,14 @@ function ServiceIcon({ name }: { name: VirtualTeamService["iconName"] }) {
   switch (name) {
     case "store":
       return <Store className="h-5 w-5" />;
-    case "video":
-      return <Video className="h-5 w-5" />;
-    case "share":
-      return <Share2 className="h-5 w-5" />;
+    case "code":
+      return <Code2 className="h-5 w-5" />;
+    case "palette":
+      return <Palette className="h-5 w-5" />;
     case "megaphone":
       return <Megaphone className="h-5 w-5" />;
+    case "sparkles":
+      return <Sparkles className="h-5 w-5" />;
     default:
       return <Inbox className="h-5 w-5" />;
   }
@@ -105,11 +107,13 @@ export default function VirtualTeamPage() {
     .map((slug) => getProjectBySlug(slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+  const starterPlan = virtualTeamPlans[0];
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Virtual Team for Online Stores",
+      name: "Virtual Team for Digital Growth & Online Stores",
       description: virtualTeamSeo.description,
       provider: {
         "@type": "Organization",
@@ -121,16 +125,16 @@ export default function VirtualTeamPage() {
         {
           "@type": "Offer",
           name: "2-Week Trial",
-          price: "99",
+          price: String(virtualTeamTrial.price),
           priceCurrency: "USD",
-          description: virtualTeamTrial.description,
+          description: `${virtualTeamTrial.duration}, ${virtualTeamTrial.hours}. ${virtualTeamTrial.description}`,
         },
         ...virtualTeamPlans.map((plan) => ({
           "@type": "Offer",
           name: plan.name,
           price: String(plan.price),
           priceCurrency: "USD",
-          description: `${plan.teamHours} team hours/month. ${plan.productUploads} product uploads, ${plan.reels} reels, ${plan.socialPosts} social media posts.`,
+          description: `${plan.hoursLabel}. ${plan.tagline}`,
         })),
       ],
     },
@@ -176,7 +180,7 @@ export default function VirtualTeamPage() {
 
               <h1 className="mt-6 font-display text-[clamp(2.35rem,4.8vw,4.35rem)] font-bold leading-[1.04] tracking-[-0.036em] text-white">
                 Your Virtual Team for{" "}
-                <span className="text-brand-gradient">Online Stores</span>
+                <span className="text-brand-gradient">Digital Growth</span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -206,7 +210,7 @@ export default function VirtualTeamPage() {
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 text-xs text-ink-muted">
                 <span className="inline-flex items-center gap-2">
                   <Check className="h-4 w-4 text-cyan" />
-                  <span>Shopify &amp; WooCommerce</span>
+                  <span>Shopify, WordPress &amp; Custom Web</span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Check className="h-4 w-4 text-cyan" />
@@ -224,7 +228,7 @@ export default function VirtualTeamPage() {
               <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.11] bg-gradient-to-br from-[#0D1B35]/90 via-[#08142B]/90 to-[#050B1C] p-7 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-8">
                 <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-cyan/15 blur-[60px]" />
                 <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-cyan">
-                  One Remote Team · Monthly Support
+                  One Flexible Digital Team
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-3.5">
                   <div className="rounded-2xl border border-white/[0.08] bg-[#050B1C]/75 p-4">
@@ -232,18 +236,22 @@ export default function VirtualTeamPage() {
                       Starts at
                     </p>
                     <p className="mt-1 font-display text-3xl font-bold text-white">
-                      $399
+                      {starterPlan.priceLabel}
                     </p>
-                    <p className="text-xs text-ink-muted">per month · 40 hrs</p>
+                    <p className="text-xs text-ink-muted">
+                      per month · {starterPlan.teamHours} hrs
+                    </p>
                   </div>
                   <div className="rounded-2xl border border-cyan/30 bg-cyan/[0.08] p-4">
                     <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-cyan">
                       2-Week Trial
                     </p>
                     <p className="mt-1 font-display text-3xl font-bold text-white">
-                      $99
+                      {virtualTeamTrial.priceLabel}
                     </p>
-                    <p className="text-xs text-ink-soft">10 hours included</p>
+                    <p className="text-xs text-ink-soft">
+                      {virtualTeamTrial.hours} included
+                    </p>
                   </div>
                 </div>
 
@@ -263,7 +271,7 @@ export default function VirtualTeamPage() {
                 </ul>
 
                 <p className="mt-5 border-t border-white/[0.08] pt-4 text-xs text-ink-dim">
-                  Extra hours: {virtualTeamPricingNotes.extraHourLabel} each, agreed with you first.
+                  Extra hours: {virtualTeamPricingNotes.extraHourLabel}/hour, agreed with you first.
                 </p>
               </div>
             </div>
@@ -271,7 +279,7 @@ export default function VirtualTeamPage() {
         </div>
       </section>
 
-      {/* 02 · Services */}
+      {/* 02 · Services & Capabilities */}
       <section
         id="services"
         className="border-t border-white/[0.06] bg-[#08142B] py-20 lg:py-28"
@@ -282,18 +290,20 @@ export default function VirtualTeamPage() {
               Services
             </p>
             <h2 className="mt-4 font-display text-[clamp(1.9rem,3.4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
-              Everything Your Store Needs Every Month.
+              Multidisciplinary Expertise. One Flexible Team.
             </h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+              Allocate your monthly working hours flexibly across eligible
+              development, design, marketing, automation, and support tasks as
+              your priorities shift.
+            </p>
           </div>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {virtualTeamServices.map((srv, idx) => (
+            {virtualTeamServices.map((srv) => (
               <div
                 key={srv.id}
-                className={cn(
-                  "group relative overflow-hidden rounded-[1.75rem] border border-white/[0.09] bg-[#050B1C]/80 p-7 transition-all duration-300 hover:border-white/20",
-                  idx === 0 && "sm:col-span-2 lg:col-span-1"
-                )}
+                className="group relative overflow-hidden rounded-[1.75rem] border border-white/[0.09] bg-[#050B1C]/80 p-7 transition-all duration-300 hover:border-white/20"
               >
                 <div
                   className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full opacity-15 blur-[55px] transition-opacity group-hover:opacity-25"
@@ -313,28 +323,22 @@ export default function VirtualTeamPage() {
                 </p>
               </div>
             ))}
+          </div>
 
-            {/* 6th balanced info card */}
-            <div className="flex flex-col justify-between rounded-[1.75rem] border border-cyan/25 bg-gradient-to-br from-cyan/[0.08] via-[#050B1C]/85 to-[#050B1C] p-7">
-              <div>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan/30 bg-cyan/10 text-cyan">
-                  <ShieldCheck className="h-5 w-5" />
+          {/* Complete Eligible Capabilities Strip */}
+          <div className="mt-10 rounded-[2rem] border border-white/[0.08] bg-[#050B1C]/65 p-7 sm:p-8">
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.22em] text-cyan">
+              Eligible Services Across Your Monthly Capacity
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {virtualTeamCapabilitiesList.map((cap) => (
+                <span
+                  key={cap}
+                  className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-ink-soft"
+                >
+                  {cap}
                 </span>
-                <h3 className="mt-5 font-display text-xl font-bold text-white">
-                  Clear Scope &amp; Ownership
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                  Two rounds of revisions per video or post. You keep full
-                  ownership of every account and remove access anytime.
-                </p>
-              </div>
-              <a
-                href="#pricing"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan hover:text-white"
-              >
-                <span>See monthly plans</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
+              ))}
             </div>
           </div>
         </div>
@@ -356,8 +360,14 @@ export default function VirtualTeamPage() {
               </h2>
             </div>
             <p className="text-sm text-ink-muted">
-              Google Ads add-on: <span className="text-white">{virtualTeamPricingNotes.googleAdsAddOnLabel}</span>{" "}
-              · Extra hours: <span className="text-white">{virtualTeamPricingNotes.extraHourLabel}/hour</span>
+              Google Ads add-on:{" "}
+              <span className="text-white">
+                {virtualTeamPricingNotes.googleAdsAddOnLabel}
+              </span>{" "}
+              · Extra hours:{" "}
+              <span className="text-white">
+                {virtualTeamPricingNotes.extraHourLabel}/hour
+              </span>
             </p>
           </div>
 
@@ -377,12 +387,17 @@ export default function VirtualTeamPage() {
                   <h3 className="font-display text-2xl font-bold text-white">
                     {plan.name}
                   </h3>
-                  {plan.recommended ? (
-                    <span className="rounded-full border border-cyan/45 bg-cyan/15 px-3 py-1 font-mono text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cyan">
-                      Recommended
+                  {plan.badge ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan/45 bg-cyan/15 px-3 py-1 font-mono text-[0.62rem] font-medium uppercase tracking-[0.16em] text-cyan">
+                      <Sparkles className="h-3 w-3" />
+                      {plan.badge}
                     </span>
                   ) : null}
                 </div>
+
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                  {plan.tagline}
+                </p>
 
                 <div className="mt-5 flex items-baseline gap-1.5">
                   <span className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
@@ -391,65 +406,18 @@ export default function VirtualTeamPage() {
                   <span className="text-sm text-ink-muted">/month</span>
                 </div>
 
-                <p className="mt-2 inline-flex items-center gap-2 text-sm text-cyan">
+                <p className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-cyan">
                   <Clock className="h-4 w-4" />
-                  <span>{plan.teamHours} team hours</span>
+                  <span>{plan.hoursLabel}</span>
                 </p>
 
-                <ul className="mt-7 flex-1 space-y-3 border-t border-white/[0.08] pt-6 text-sm text-ink-soft">
-                  <li className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                    <span>
-                      Store updates:{" "}
-                      <span className="text-white">{plan.storeUpdates}</span>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                    <span>
-                      Product uploads:{" "}
-                      <span className="text-white">{plan.productUploads}</span>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                    <span>
-                      Reels (up to 60 seconds):{" "}
-                      <span className="text-white">{plan.reels}</span>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                    <span>
-                      Social media posts:{" "}
-                      <span className="text-white">{plan.socialPosts}</span>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    {plan.inboxAdmin === "Yes" ? (
+                <ul className="mt-7 flex-1 space-y-2.5 border-t border-white/[0.08] pt-6 text-sm text-ink-soft">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                    ) : (
-                      <Minus className="mt-0.5 h-4 w-4 shrink-0 text-ink-dim" />
-                    )}
-                    <span className={plan.inboxAdmin === "No" ? "text-ink-dim" : ""}>
-                      Inbox and admin help: {plan.inboxAdmin}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                    <span>
-                      Google Ads:{" "}
-                      <span className="text-white">{plan.googleAds}</span>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                    <span>Reporting: {plan.reporting}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
-                    <span>Contact: {plan.contact}</span>
-                  </li>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
                 </ul>
 
                 <Link
@@ -461,19 +429,22 @@ export default function VirtualTeamPage() {
                       : "border border-white/15 bg-white/[0.04] text-white hover:border-cyan/45 hover:bg-cyan/10"
                   )}
                 >
-                  <span>Choose {plan.name}</span>
+                  <span>{plan.ctaLabel}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             ))}
           </div>
 
-          {/* Exact PDF Pricing Notes */}
+          {/* Package Conditions */}
           <div className="mt-7 space-y-1.5 text-center text-sm">
             <p className="font-medium text-cyan">
-              {virtualTeamPricingNotes.launchNote}
+              {virtualTeamPricingNotes.allocationNote}
             </p>
             <p className="text-ink-muted">
+              {virtualTeamPricingNotes.scopeNote}
+            </p>
+            <p className="text-xs text-ink-dim">
               {virtualTeamPricingNotes.exclusionNote}
             </p>
           </div>
@@ -481,7 +452,7 @@ export default function VirtualTeamPage() {
           {/* Responsive Feature Comparison Table */}
           <div className="mt-14 overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#08142B]/70">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[700px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-white/[0.1] bg-[#050B1C]/75">
                     <th className="px-6 py-5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink-muted">
@@ -493,7 +464,7 @@ export default function VirtualTeamPage() {
                     <th className="bg-cyan/[0.07] px-6 py-5 font-display text-base font-bold text-white">
                       Growth{" "}
                       <span className="ml-1.5 rounded-full border border-cyan/40 bg-cyan/15 px-2 py-0.5 align-middle font-mono text-[0.6rem] uppercase tracking-[0.12em] text-cyan">
-                        Recommended
+                        Most Popular
                       </span>
                     </th>
                     <th className="px-6 py-5 font-display text-base font-bold text-white">
@@ -525,8 +496,8 @@ export default function VirtualTeamPage() {
 
           {/* 04 · Two-Week Trial Banner */}
           <div className="mt-12 overflow-hidden rounded-[2rem] border border-cyan/35 bg-gradient-to-r from-[#0D1F40] via-[#08142B] to-[#1A1338] p-7 sm:p-10">
-            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-              <div>
+            <div className="grid items-center gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-8">
                 <span className="inline-flex items-center gap-2 rounded-full border border-cyan/35 bg-cyan/12 px-3 py-1 font-mono text-[0.64rem] uppercase tracking-[0.18em] text-cyan">
                   {virtualTeamTrial.duration} · {virtualTeamTrial.hours}
                 </span>
@@ -536,14 +507,24 @@ export default function VirtualTeamPage() {
                 <p className="mt-2 text-sm text-ink-soft sm:text-base">
                   {virtualTeamTrial.description}
                 </p>
+                <ul className="mt-5 grid gap-2 text-sm text-ink-soft sm:grid-cols-2">
+                  {virtualTeamTrial.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <Link
-                href="/contact?service=Virtual+Team&package=Trial"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#16D9E8] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110"
-              >
-                <span>{virtualTeamTrial.ctaLabel}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              <div className="flex lg:col-span-4 lg:justify-end">
+                <Link
+                  href="/contact?service=Virtual+Team&package=Trial"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#16D9E8] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110"
+                >
+                  <span>{virtualTeamTrial.ctaLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -695,8 +676,9 @@ export default function VirtualTeamPage() {
                 Questions Before You Start.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-                Still unsure which plan fits your store? Book a quick 15-minute
-                call and we will recommend the simplest starting point.
+                Still unsure which plan fits your business? Book a quick
+                15-minute call and we will recommend the simplest starting
+                point.
               </p>
               <a
                 href={virtualTeamConsultationHref}

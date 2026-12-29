@@ -24,7 +24,7 @@ export function HeroSection() {
               <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
               <span className="whitespace-nowrap font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft sm:text-[0.68rem] sm:tracking-[0.22em]">
                 <span className="sm:hidden">Design · Develop · Automate · Grow</span>
-                <span className="hidden sm:inline">Digital Technology Agency · {siteConfig.location}</span>
+                <span className="hidden sm:inline">Digital Technology Agency · Dhaka, Bangladesh</span>
               </span>
             </div>
 
@@ -47,8 +47,8 @@ export function HeroSection() {
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </AnimatedButton>
 
-              <AnimatedButton href="/projects" variant="ghost">
-                <span>Explore Our Work</span>
+              <AnimatedButton href="/virtual-team" variant="ghost">
+                <span>Explore Virtual Team</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </AnimatedButton>
             </div>

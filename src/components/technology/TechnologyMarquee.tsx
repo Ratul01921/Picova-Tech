@@ -18,7 +18,7 @@ export function TechnologyMarquee() {
         <Reveal>
           <SectionHeading
             align="center"
-            eyebrow="07 · Technology"
+            eyebrow="08 · Technology"
             title={
               <>
                 Powered by{" "}
